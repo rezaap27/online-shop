@@ -1,0 +1,35 @@
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8vw;
+  margin-bottom: 8vw;
+}
+.svg {
+  margin-bottom: 5vw;
+}
+h1 {
+  font-size: 4vw;
+  font-family: "Laila", serif;
+  color: rgb(255, 213, 159);
+  margin-bottom: 3vw;
+}
+.category {
+  box-sizing: border-box;
+  width: 80%;
+  height: 4vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1vw;
+  font-size: 2vw;
+  color: rgb(76, 76, 76);
+}
+.category:nth-child(odd) {
+  background-color: wheat;
+}
+.category:nth-child(even) {
+  background-color: rgb(255, 196, 85);
+}

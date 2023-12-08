@@ -1,0 +1,96 @@
+.posts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.postList {
+  box-sizing: border-box;
+  padding: 3vw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3vw;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6vw;
+  margin-bottom: 6vw;
+}
+
+.categoryName {
+  font-size: 3.5vw;
+  color: wheat;
+  font-family: "Laila", serif;
+  border-bottom: 3px solid white;
+  padding: 2vw;
+  border-radius: 4vw;
+  box-shadow: 0 5px 15px wheat;
+}
+.pagination {
+  display: flex;
+  flex-direction: row;
+  width: 50%;
+  height: 5vw;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 4vw;
+}
+.pagination li {
+}
+.icon img {
+  width: 4vw;
+  height: 4vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon:hover {
+  filter: drop-shadow(0 0 5px wheat);
+  cursor: pointer;
+}
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+.pageNumber {
+  color: wheat;
+  font-family: "laila";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2vw;
+  transition: 0.3s;
+  width: 3.5vw;
+  height: 3.5vw;
+  border-radius: 50%;
+}
+.pageNumber:hover {
+  color: rgb(248, 123, 77);
+  cursor: pointer;
+}
+.active {
+  background-color: rgba(250, 235, 215, 0.147);
+  width: 3.5vw;
+  height: 3.5vw;
+  border: 1px solid rgb(255, 255, 255);
+  box-shadow: 0px 0px 5px 1px wheat;
+  border-radius: 50%;
+  color: rgb(255, 255, 255);
+}
+.active:hover {
+  color: wheat;
+  cursor: default;
+}
+.break {
+  font-size: 3vw;
+  color: aliceblue;
+}
+.disabled {
+  filter: contrast(0.3);
+}
+.disabled:hover {
+  filter: none;
+  filter: contrast(0.3);
+  cursor: default;
+}

@@ -1,0 +1,120 @@
+.cp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 10vw;
+  margin-bottom: 10vw;
+}
+.adminForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50%;
+  gap: 1vw;
+}
+.adminForm input {
+  width: 30vw;
+  border: none;
+  padding: 1vw;
+  border-radius: 0.5vw;
+  font-size: 1.5vw;
+  font-family: "Kodchasan", sans-serif;
+  outline: none;
+}
+.adminForm button {
+  font-family: "Kodchasan", sans-serif;
+  margin-top: 1vw;
+  width: 30vw;
+  border: none;
+  padding: 1vw;
+  border-radius: 0.5vw;
+  font-size: 1.2vw;
+  background-color: aquamarine;
+}
+.adminForm button:hover {
+  background-color: rgb(9, 158, 108);
+}
+.adminForm p {
+  font-size: 2vw;
+  margin-bottom: 2vw;
+  font-family: "Kodchasan", sans-serif;
+  color: blanchedalmrgb(0, 165, 110);
+}
+.reports {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.header {
+  width: 100%;
+  height: 3vw;
+  background: linear-gradient(
+    to bottom,
+    rgb(251, 118, 2),
+    rgba(255, 255, 255, 0.377)
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2vw;
+  font-family: "Anybody", sans-serif;
+  color: antiquewhite;
+}
+.reports ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vw;
+  width: 80%;
+  margin-top: 1vw;
+}
+.reports ul li {
+  width: 100%;
+  height: 6vw;
+  background-color: antiquewhite;
+  border-radius: 1vw;
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  justify-content: space-between;
+  font-size: 1.5vw;
+  font-family: "Baloo 2", sans-serif;
+  padding: 0 1vw;
+  box-sizing: border-box;
+  position: relative;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+}
+.text h3 {
+  color: brown;
+}
+.reports ul li i {
+  position: absolute;
+  right: -2vw;
+  font-size: 2vw;
+  color: brown;
+}
+.reports ul li h3 {
+  font-size: 1.8vw;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: center;
+  height: 100%;
+  gap: 1vw;
+}
+.actions p:nth-child(1) {
+  color: teal;
+}
+.actions p:nth-child(2) {
+  color: rgb(176, 3, 3);
+}

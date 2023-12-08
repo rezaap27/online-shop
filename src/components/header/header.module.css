@@ -1,0 +1,56 @@
+.svg {
+  width: 100%;
+  height: auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+}
+.underWave {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  width: 55%;
+  justify-content: space-around;
+  font-family: mont;
+}
+.logo img {
+  width: 55%;
+  height: 100%;
+  -webkit-filter: drop-shadow(5px 5px 5px #222);
+  filter: drop-shadow(5px 5px 5px #222);
+}
+.logoText {
+  display: flex;
+  flex-direction: column;
+  width: 60%;
+  height: 100%;
+  justify-content: center;
+  gap: 15px;
+  text-align: left;
+  color: rgb(192, 0, 0);
+}
+.logoText p {
+  width: 100%;
+  height: auto;
+  color: #ff7a00;
+  font-family: "Mali", cursive;
+  font-size: 4vw;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  text-shadow: 4px 4px 15px rgba(0, 0, 0, 0.6), 0 2px 2px rgba(0, 0, 0, 0.5),
+    4px 4px 45px rgba(0, 0, 0, 0.25);
+}
+.logoText p:nth-child(2) {
+  font-size: 2.5vw;
+}
+.searchBar {
+  width: 40%;
+}

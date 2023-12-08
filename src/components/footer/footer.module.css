@@ -1,0 +1,111 @@
+.footer {
+  height: 30vw;
+  width: 100%;
+  display: flex;
+  position: relative;
+  box-sizing: border-box;
+}
+.sec1,
+.sec2 {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 3vw;
+  box-sizing: border-box;
+}
+.sec1 {
+  background-color: #ff7a00;
+  font-size: 2.8vw;
+  color: #ffffff;
+  justify-content: space-between;
+}
+.sec1 ul {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 70%;
+  justify-content: space-between;
+  font-family: "Kodchasan", sans-serif;
+  color: #000;
+  font-size: 1.7vw;
+}
+
+.sec2 {
+  background-color: #ffb000;
+  align-items: end;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 2vw;
+  gap: 5%;
+  box-sizing: border-box;
+}
+.sec2 p {
+  padding: 4%;
+  background-color: #ff7a00;
+  border-radius: 10px;
+}
+.social {
+  display: flex;
+  width: 100%;
+  justify-content: end;
+}
+.social img {
+  width: 7vw;
+}
+
+.img {
+  position: absolute;
+  width: 25%;
+  height: 70%;
+  height: auto;
+  top: calc(50% - 35%);
+  left: calc(50% - 12.5%);
+}
+.controlPanel {
+  color: rgb(255, 255, 255);
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 1.5vw;
+  text-decoration: none;
+  font-weight: 100;
+}
+
+@media only screen and (min-width: 450px) and (max-width: 850px) {
+  .sec1 {
+    background-color: #ff7a00;
+    font-size: 2.5vw;
+    color: #ffffff;
+    justify-content: space-between;
+  }
+  .sec1 ul {
+    display: flex;
+    flex-direction: column;
+    height: 70%;
+    justify-content: space-between;
+    font-family: "Kodchasan", sans-serif;
+    color: #000;
+    font-size: 1.8vw;
+  }
+
+  .sec2 {
+    background-color: #ffb000;
+    align-items: end;
+    justify-content: center;
+    font-size: 2.5vw;
+    gap: 10%;
+    box-sizing: border-box;
+  }
+  .sec2 p {
+    padding: 4%;
+    background-color: #ff7a00;
+    border-radius: 10px;
+  }
+  .social img {
+    width: 6.5vw;
+  }
+  .social {
+    gap: 2vw;
+  }
+}
+@media only screen and (max-width: 450px) {
+}
