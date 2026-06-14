@@ -1,0 +1,936 @@
+.shoppingList {
+  display: flex;
+  align-items: start;
+  max-width: 100%;
+  min-height: 100vh;
+  max-height: max-content;
+  justify-content: center;
+  gap: 30px;
+  box-sizing: border-box;
+  padding-top: 150px;
+  padding-bottom: 50px;
+  padding-left: 25px;
+  padding-right: 25px;
+  direction: rtl;
+  background: url("../../assest/images/7598163.jpg");
+  background-size: 100vw auto;
+  background-repeat: repeat-y;
+  transition: 0.3s;
+}
+.Products {
+  flex: 1.2;
+  box-sizing: border-box;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.total {
+  flex: 0.8;
+  box-sizing: border-box;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center;
+}
+.totalPrice {
+  width: 100%;
+  border-radius: 50px;
+  background: url("../../assest/images/5137894.jpg");
+  background-size: cover;
+  box-sizing: border-box;
+  padding: 35px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 3px solid wheat;
+  box-shadow: 0 0 15px gray;
+}
+.totalPriceTitle {
+  width: 90%;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  direction: rtl;
+  font-family: alef;
+  font-size: 25px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid whitesmoke;
+  color: aliceblue;
+  margin-bottom: 10px;
+}
+.totalPriceTitle p {
+  flex: 1;
+  text-align: center;
+}
+.totalPriceTitle p:first-child {
+  flex: 3;
+}
+.ProductsList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ProductsList li {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  direction: rtl;
+  box-sizing: border-box;
+  padding-top: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgb(91, 91, 91);
+}
+.ProductCount {
+  font-family: number;
+  font-size: 25px;
+  flex: 1;
+  text-align: center;
+  box-sizing: border-box;
+  color: rgb(255, 255, 255);
+}
+.ProductName {
+  font-family: alef;
+  font-size: 25px;
+  flex: 3;
+  text-align: start;
+  box-sizing: border-box;
+  text-align: center;
+  color: rgb(255, 255, 255);
+}
+.Product {
+  width: 100%;
+  height: 200px;
+  background: url("../../assest/images/5137843.jpg");
+  background-size: cover;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  gap: 20px;
+  padding: 10px;
+  border: 3px solid wheat;
+  box-sizing: border-box;
+}
+.Conclusion {
+  padding-top: 50px;
+  flex: 1;
+  font-family: alef;
+  font-size: 25px;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+.ConclusionTitle {
+  box-sizing: border-box;
+  padding-bottom: 10px;
+  font-size: 30px;
+  color: aliceblue;
+  margin-bottom: 15px;
+  border-bottom: 1px solid whitesmoke;
+}
+.ConclusionList li {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  direction: rtl;
+  box-sizing: border-box;
+  padding: 9px 0;
+  border-bottom: 1px solid rgb(91, 91, 91);
+  color: wheat;
+}
+#finalAmount {
+  color: aliceblue;
+  font-family: number2;
+  font-size: 28px;
+}
+.ConclusionListTitle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+.ConclusionListPrice {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+  font-family: number2;
+  font-size: 25px;
+  letter-spacing: 2px;
+}
+.Conclusion button {
+  width: 60%;
+  margin-top: 35px;
+  border: none;
+
+  font-family: nimkat;
+  font-size: 25px;
+  border-radius: 25px;
+
+  box-sizing: border-box;
+  padding: 10px 0;
+  transition: 0.3s;
+  cursor: pointer;
+  background-color: wheat;
+  color: rgb(0, 0, 0);
+}
+.Conclusion button:hover {
+  background-color: rgb(255, 166, 0);
+  color: rgb(255, 255, 255);
+}
+
+.ProductImage {
+  height: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  border: 3px solid wheat;
+}
+.nameAndCount {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 10px 0;
+  padding-top: 20px;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 90%;
+  border-radius: 10px;
+  padding: 3px;
+  box-shadow: 0 0 15px white inset;
+  border: 2px solid rgba(255, 255, 255, 0.761);
+}
+.number {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: number;
+  width: 45px;
+  font-size: 23px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  text-align: center;
+  outline: none;
+}
+.up {
+  box-sizing: border-box;
+  border-radius: 15px;
+  cursor: pointer;
+  color: rgb(255, 255, 255);
+  font-size: 33px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  box-shadow: 0 0 5px rgb(255, 255, 255) inset;
+}
+.down {
+  box-sizing: border-box;
+  border-radius: 15px;
+  cursor: pointer;
+  color: rgb(255, 255, 255);
+  font-size: 30px;
+  letter-spacing: -3px;
+  padding-bottom: 6px;
+  padding-right: 3px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  box-shadow: 0 0 5px rgb(255, 255, 255) inset;
+}
+.up:hover,
+.down:hover {
+  box-shadow: 0 0 15px wheat inset;
+}
+.name {
+  font-size: 28px;
+  font-family: alef;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  color: wheat;
+}
+
+.warranty {
+  font-size: 25px;
+  font-family: venda;
+  color: wheat;
+  box-sizing: border-box;
+  padding-bottom: 3px;
+}
+.countAndColor {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+}
+.color {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.priceWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 25%;
+  height: 100%;
+  justify-content: space-around;
+  box-sizing: border-box;
+  padding: 10px;
+}
+.priceNumber {
+  font-family: number2;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+.toman {
+  display: flex;
+  align-items: start;
+  font-family: google;
+  font-size: 11px;
+  color: wheat;
+  letter-spacing: 0;
+}
+.price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(255, 255, 255);
+  box-sizing: border-box;
+  padding: 15px 35px;
+  border-radius: 10px;
+  width: 100%;
+  justify-content: center;
+  box-shadow: 0 0 15px wheat inset;
+  border: 2px solid rgba(245, 222, 179, 0.801);
+}
+.price .toman {
+  color: wheat;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.emptyShop {
+  width: 100%;
+  text-align: center;
+  padding: 25px;
+  box-sizing: border-box;
+  font-size: 32px;
+  font-family: nimkat;
+  line-height: 75px;
+  border: 10px double rgb(0, 0, 0);
+  border-radius: 50px;
+  background-color: rgba(250, 235, 215, 0.69);
+}
+.link {
+  text-decoration: none;
+  color: #b0235f;
+  font-size: 28px;
+}
+.fetchErr {
+  margin-top: 20px;
+  font-size: 24px;
+  color: rgb(255, 255, 208);
+  font-family: "Montserrat Alternates", sans-serif;
+  font-weight: 200;
+  background-color: rgba(0, 0, 0, 0.556);
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid wheat;
+  font-family: yekan;
+  margin-bottom: 10px;
+}
+.deliveryOptions {
+  width: 80%;
+  background: url("../../assest/images/5137894.jpg");
+  background-size: cover;
+  box-sizing: border-box;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-family: yekan;
+  border-radius: 15px;
+  color: wheat;
+  border: 3px solid wheat;
+  box-shadow: 0 0 15px gray;
+}
+.options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  direction: ltr;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 20px;
+  padding-bottom: 8px;
+}
+.deliveryOptionsTitle {
+  font-size: 25px;
+}
+.selector {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid rgb(166, 165, 165);
+  box-sizing: border-box;
+}
+
+@media only screen and (max-width: 500px) {
+  .deliveryOptionsTitle {
+  font-size: 20px;
+}
+.option {
+  font-size: 16px;
+  gap:5px;
+
+}
+.deliveryOptions {
+  width: 90%;
+
+}
+  .shoppingList {
+    gap: 10px;
+    padding: 150px 10px 50px 10px;
+    flex-direction: column;
+  }
+  .priceNumber {
+    font-size: 15px;
+  }
+  .total {
+    padding: 4px;
+    flex: unset;
+    width: 100%;
+  }
+  .price {
+    padding: 13px;
+    width: 100%;
+    box-sizing: border-box;
+    height: 45px;
+    width: 53%;
+    border: 1px solid wheat;
+  }
+  .count {
+    height: 45px;
+    width: 40%;
+    box-sizing: border-box;
+  }
+  .countAndColor {
+    justify-content: start;
+    gap: 25px;
+  }
+  .Products {
+    padding: 5px;
+    flex: unset;
+    order: 1;
+    width: 100%;
+  }
+  .Product {
+    border-radius: 15px;
+    padding: 10px;
+    height: 250px;
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 2px solid wheat;
+  }
+  .ProductImage {
+    height: 22vw;
+    border-radius: 15px;
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    border: 1px solid wheat;
+  }
+  .priceWrapper {
+    width: 100%;
+    padding: 2px;
+    flex-direction: row;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .nameAndCount {
+    padding-top: 10px;
+    flex: 3.5;
+    width: 70%;
+  }
+  .totalPrice {
+    border-radius: 15px;
+    padding: 10px;
+    order: -1;
+    border: 2px solid wheat;
+  }
+  .totalPriceTitle {
+    font-size: 20px;
+  }
+  .ProductName {
+    font-size: 18px;
+  }
+  .ProductCount {
+    font-size: 15px;
+    flex: 0.7;
+  }
+  .Product .toman {
+    font-size: 9px;
+  }
+  .name {
+    font-size: 20px;
+  }
+  .warranty {
+    font-size: 17px;
+  }
+  .up {
+    width: 38px;
+    height: 38px;
+    font-size: 25px;
+    border-radius: 8px;
+  }
+  .down {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+    border-radius: 8px;
+  }
+  .number {
+    padding: 4px;
+    font-size: 18px;
+  }
+  .color {
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  .ConclusionTitle {
+    font-size: 24px;
+  }
+  .ConclusionListTitle {
+    font-size: 18px;
+    justify-content: flex-start;
+    padding-right: 6px;
+  }
+  .ConclusionListPrice {
+    font-size: 17px;
+  }
+  #finalAmount {
+    font-size: 18px;
+  }
+  .Conclusion button {
+    width: 90%;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    border: none;
+    font-family: nimkat;
+    font-size: 18px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    padding: 5px 0;
+  }
+}
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+  .shoppingList {
+    gap: 10px;
+    padding: 150px 15px 50px 15px;
+    flex-direction: column;
+  }
+  .priceNumber {
+    font-size: 18px;
+  }
+  .total {
+    padding: 5px;
+    flex: unset;
+    width: 100%;
+  }
+  .price {
+    padding: 13px;
+    width: 100%;
+    box-sizing: border-box;
+    height: 50px;
+    width: 40%;
+  }
+  .count {
+    height: 50px;
+    width: 40%;
+    box-sizing: border-box;
+  }
+  .countAndColor {
+    justify-content: start;
+    gap: 25px;
+  }
+  .Products {
+    padding: 5px;
+    flex: unset;
+    order: 1;
+    width: 100%;
+  }
+  .Product {
+    border-radius: 15px;
+    padding: 10px;
+    height: 300px;
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 2px solid wheat;
+  }
+  .ProductImage {
+    height: 20vw;
+    border-radius: 15px;
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    border: 1px solid wheat;
+  }
+  .priceWrapper {
+    width: 100%;
+    padding: 2px;
+    flex-direction: row;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .nameAndCount {
+    padding-top: 10px;
+    flex: 3.5;
+    width: 70%;
+  }
+  .totalPrice {
+    border-radius: 15px;
+    padding: 10px;
+    order: -1;
+    border: 2px solid wheat;
+  }
+  .totalPriceTitle {
+    font-size: 20px;
+  }
+  .ProductName {
+    font-size: 21px;
+  }
+  .ProductCount {
+    font-size: 17px;
+    flex: 0.7;
+  }
+  .Product .toman {
+    font-size: 11px;
+  }
+  .name {
+    font-size: 26px;
+  }
+  .warranty {
+    font-size: 21px;
+  }
+  .up {
+    width: 38px;
+    height: 38px;
+    font-size: 25px;
+    border-radius: 8px;
+  }
+  .down {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+    border-radius: 8px;
+  }
+  .number {
+    padding: 4px;
+    font-size: 20px;
+  }
+  .color {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  .ConclusionTitle {
+    font-size: 28px;
+  }
+  .ConclusionListTitle {
+    font-size: 22px;
+    justify-content: flex-start;
+    padding-right: 6px;
+  }
+  .ConclusionListPrice {
+    font-size: 20px;
+  }
+  #finalAmount {
+    font-size: 22px;
+  }
+  .Conclusion button {
+    width: 75%;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    border: none;
+    font-family: nimkat;
+    font-size: 21px;
+    border-radius: 25px;
+    box-sizing: border-box;
+    padding: 5px 0;
+  }
+}
+
+@media only screen and (min-width: 751px) and (max-width: 1000px) {
+  .shoppingList {
+    gap: 10px;
+    padding: 150px 15px 50px 15px;
+    flex-direction: column;
+  }
+  .priceNumber {
+    font-size: 17px;
+  }
+  .total {
+    padding: 5px;
+    flex: unset;
+    width: 100%;
+  }
+  .price {
+    padding: 13px;
+    width: 100%;
+  }
+  .Products {
+    padding: 5px;
+    flex: unset;
+    order: 1;
+    width: 100%;
+  }
+  .Product {
+    border-radius: 15px;
+    height: 180px;
+  }
+  .priceWrapper {
+    padding: 2px;
+  }
+  .nameAndCount {
+    padding-top: 10px;
+  }
+  .totalPrice {
+    border-radius: 15px;
+    padding: 10px;
+    order: -1;
+  }
+  .totalPriceTitle {
+    font-size: 19px;
+  }
+  .ProductName {
+    font-size: 19px;
+  }
+  .ProductCount {
+    font-size: 16px;
+    flex: 0.7;
+  }
+  .Product .toman {
+    font-size: 11px;
+  }
+  .name {
+    font-size: 24px;
+  }
+  .warranty {
+    font-size: 19px;
+  }
+  .up {
+    width: 35px;
+    height: 35px;
+    font-size: 25px;
+    border-radius: 8px;
+  }
+  .down {
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    border-radius: 8px;
+  }
+  .number {
+    padding: 4px;
+    font-size: 20px;
+  }
+  .color {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  .ProductImage {
+    height: 90%;
+  }
+  .ConclusionTitle {
+    font-size: 25px;
+  }
+  .ConclusionListTitle {
+    font-size: 20px;
+    justify-content: flex-start;
+    padding-right: 6px;
+  }
+  .ConclusionListPrice {
+    font-size: 18px;
+  }
+  #finalAmount {
+    font-size: 18px;
+  }
+  .Conclusion button {
+    width: 75%;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    border: none;
+
+    font-family: nimkat;
+    font-size: 21px;
+    border-radius: 25px;
+
+    box-sizing: border-box;
+    padding: 5px 0;
+  }
+}
+
+@media only screen and (min-width: 1001px) and (max-width: 1350px) {
+    .deliveryOptionsTitle {
+  font-size: 23px;
+}
+.option {
+  font-size: 17px;
+  gap:10px;
+
+}
+.deliveryOptions {
+  width: 90%;
+
+}
+  .shoppingList {
+    gap: 10px;
+    padding: 150px 15px 50px 15px;
+  }
+  .priceNumber {
+    font-size: 17px;
+  }
+
+  .price {
+    padding: 13px;
+    width: 100%;
+  }
+  .Products {
+    padding: 5px;
+    flex: 1.3;
+  }
+  .total {
+    padding: 5px;
+    flex: 0.7;
+  }
+  .Product {
+    border-radius: 15px;
+    height: 180px;
+  }
+  .priceWrapper {
+    padding: 2px;
+  }
+  .nameAndCount {
+    padding-top: 10px;
+  }
+  .totalPrice {
+    border-radius: 15px;
+    padding: 10px;
+  }
+  .totalPriceTitle {
+    font-size: 19px;
+  }
+  .ProductName {
+    font-size: 19px;
+  }
+  .ProductCount {
+    font-size: 16px;
+    flex: 0.7;
+  }
+  .Product .toman {
+    font-size: 11px;
+  }
+  .name {
+    font-size: 24px;
+  }
+  .warranty {
+    font-size: 19px;
+  }
+  .up {
+    width: 35px;
+    height: 35px;
+    font-size: 25px;
+    border-radius: 8px;
+  }
+  .down {
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    border-radius: 8px;
+  }
+  .number {
+    padding: 4px;
+    font-size: 20px;
+  }
+  .color {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  .ProductImage {
+    height: 90%;
+  }
+  .ConclusionTitle {
+    font-size: 25px;
+  }
+  .ConclusionListTitle {
+    font-size: 20px;
+    justify-content: flex-start;
+    padding-right: 6px;
+  }
+  .ConclusionListPrice {
+    font-size: 18px;
+  }
+  #finalAmount {
+    font-size: 18px;
+  }
+  .Conclusion button {
+    width: 75%;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    border: none;
+
+    font-family: nimkat;
+    font-size: 21px;
+    border-radius: 25px;
+
+    box-sizing: border-box;
+    padding: 5px 0;
+  }
+}

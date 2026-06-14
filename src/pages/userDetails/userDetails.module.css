@@ -1,0 +1,299 @@
+.userDetailsWrapper {
+  padding: 150px 50px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: wheat;
+  min-height: 100vh;
+  display: flex;
+
+  justify-content: center;
+}
+
+.userDetails {
+  width: 90%;
+  height: 100%;
+  border-radius: 15px;
+  background: #d5eae8;
+  overflow: hidden;
+}
+.titles {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  direction: rtl;
+  color: rgb(90, 89, 89);
+}
+.title {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  font-family: yekan;
+  font-size: 22px;
+  background-color: whitesmoke;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.title:hover {
+  background-color: rgb(229, 228, 228);
+}
+.username {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 22px;
+  background-color: white;
+}
+.userData,
+.ordersData,
+.userComments {
+  display: flex;
+
+  box-sizing: border-box;
+  padding: 15px;
+  width: 100%;
+  height: 100%;
+}
+.userData {
+  flex-direction: column;
+  box-sizing: border-box;
+  direction: rtl;
+  gap: 15px;
+  padding: 35px 0;
+  align-items: center;
+}
+.userData div {
+  padding: 5px 0;
+  box-sizing: border-box;
+  display: flex;
+  direction: ltr;
+  width: 95%;
+  justify-content: space-between;
+  font-family: yekan;
+  font-size: 24px;
+  border-bottom: 1px solid gray;
+  line-height: 35px;
+}
+.userData div p {
+  flex: 1;
+}
+.userData div p:nth-child(2) {
+  direction: rtl;
+}
+.order {
+  width: 80%;
+  height: fit-content;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px;
+  box-shadow: 1px 1px 10px rgb(145, 145, 145);
+  background-color: rgb(250, 248, 229);
+  gap: 10px;
+}
+
+.orderData {
+  width: 95%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 23px;
+  font-family: yekan;
+  border-radius: 10px;
+  padding: 5px 15px;
+  background-color: white;
+  border-bottom: 1px solid gray;
+}
+.orderData p:nth-child(1) {
+  color: rgb(145, 149, 149);
+}
+.moreDetails {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  padding-top: 10px;
+  font-family: yekan;
+  color: gray;
+  transition: 0.3s;
+  margin-top: -10px;
+}
+.moreDetails:hover {
+  color: black;
+  cursor: pointer;
+}
+.ordersData {
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50px;
+}
+.userComments {
+  flex-direction: column;
+  direction: rtl;
+  gap: 30px;
+  align-items: center;
+  padding: 25px 0;
+}
+.comment {
+  width: 60%;
+  box-sizing: border-box;
+  padding: 10px 15px;
+  background-color: whitesmoke;
+  border-radius: 6px;
+  font-family: yekan;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.goTo {
+  font-size: 18px;
+  color: gray;
+  cursor: pointer;
+  text-decoration: none;
+}
+.passedTime {
+  font-size: 16px;
+  position: absolute;
+  left: -100px;
+  color: gray;
+}
+.deleteComment {
+  position: absolute;
+  right: -150px;
+  background-color: red;
+  padding: 8px;
+  color: aliceblue;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  font-family: yekan;
+  font-size: 18px;
+  line-height: 18px;
+}
+.deleteComment:hover {
+  background-color: rgb(197, 5, 5);
+}
+
+@media only screen and (max-width: 500px) {
+  .order {
+    width: 100%;
+    gap: 10px;
+  }
+  .orderData {
+    flex-direction: column;
+    gap: 20px;
+    height: fit-content;
+    font-size: 20px;
+    padding: 15px 0;
+  }
+  .moreDetails {
+    font-size: 21px;
+    margin-top: 10px;
+  }
+  .userData li {
+    border-radius: 5px;
+    width: 100%;
+    font-size: 22px;
+    margin-bottom: 12px;
+    padding: 0px 15px;
+  }
+  .userDetailsWrapper {
+    padding: 150px 15px;
+  }
+  .userDetails {
+    width: 100%;
+  }
+      .title{
+    font-size: 16px;
+  }
+  .username{
+    font-size: 16px;
+  }
+  .userData div{
+    font-size: 17px;
+  }
+}
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+  .order {
+    width: 100%;
+  }
+  .orderData {
+    height: 45px;
+    font-size: 20px;
+  }
+  .moreDetails {
+    font-size: 21px;
+    margin-top: 15px;
+  }
+  .userDetailsWrapper {
+    padding: 150px 30px;
+  }
+  .userDetails {
+    width: 100%;
+  }
+    .title{
+    font-size: 20px;
+  }
+  .username{
+    font-size: 19px;
+  }
+  .userData div{
+    font-size: 19px;
+  }
+}
+
+
+@media only screen and (min-width: 751px) and (max-width: 1000px) {
+  .order {
+    width: 85%;
+  }
+  .orderData {
+    height: 45px;
+    font-size: 21px;
+  }
+  .moreDetails {
+    font-size: 23px;
+    margin-top: 15px;
+  }
+  .userDetailsWrapper {
+    padding: 150px 30px;
+  }
+  .userDetails {
+    width: 100%;
+  }
+  .title{
+    font-size: 20px;
+  }
+  .username{
+    font-size: 20px;
+  }
+  .userData div{
+    font-size: 22px;
+  }
+}
+
+@media only screen and (min-width: 1001px) and (max-width: 1350px) {
+  .order {
+    width: 85%;
+  }
+  .orderData {
+    height: 45px;
+    font-size: 21px;
+  }
+  .moreDetails {
+    font-size: 23px;
+    margin-top: 15px;
+  }
+  .userDetailsWrapper {
+    padding: 150px 30px;
+  }
+  .userDetails {
+    width: 95%;
+  }
+}

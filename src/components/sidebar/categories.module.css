@@ -1,0 +1,785 @@
+.categories {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  box-sizing: border-box;
+}
+.carts {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+  box-sizing: border-box;
+  padding: 150px 10%;
+  justify-content: center;
+  background: url("../../assest/images/4284.jpg");
+  background-size: cover;
+  background-position: center;
+  padding-top: 150px;
+  position: relative;
+}
+.cart {
+  flex: 1;
+  height: 600px;
+  background-color: rgba(255, 250, 250, 0.4);
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  transition: 0.5s;
+  transform-origin: center;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 25px 35px;
+  justify-content: center;
+  overflow: hidden;
+  gap: 15px;
+}
+.cart:hover {
+  flex-grow: 2;
+}
+.cart:hover .category {
+  opacity: 0;
+  z-index: -5;
+}
+.cart::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: 0.3s;
+}
+
+.d1 {
+  background: url("../../assest/images/paint.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.d2 {
+  background-image: url("../../assest/images/music.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.d3 {
+  background: url("../../assest/images/potter.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.d4 {
+  background: url("../../assest/images/wc.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.cart:hover::before {
+  background: rgba(0, 0, 0, 0.6);
+}
+.category {
+  transition: 0.5s;
+  width: 95%;
+  height: 100px;
+  background-color: hsla(349, 100%, 90%, 0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  color: wheat;
+  font-size: 22px;
+  font-weight: 200;
+  font-family: farang;
+  position: absolute;
+  bottom: 30px;
+  border-radius: 50px 0;
+  z-index: 5;
+}
+
+.tag {
+  box-sizing: border-box;
+  transition: 0.5s;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: bisque;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  line-height: 28px;
+  width: 100%;
+  height: 110px;
+  padding: 0 25px;
+}
+.tag img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tag p {
+  width: 100%;
+  z-index: 5;
+  text-align: center;
+  transition: 0.5s;
+  font-family: farang;
+  background-color: #ffffff00;
+  padding: 15px 0;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+.tag:hover p {
+  opacity: 1;
+  color: rgb(255, 255, 255);
+  background-color: #000000;
+  border-radius: 15px;
+}
+.tag:nth-child(even) {
+  transform: translateX(400px);
+}
+.tag:nth-child(odd) {
+  transform: translateX(-400px);
+}
+.cart:hover .tag:nth-child(even) {
+  transform: translateX(0);
+}
+.cart:hover .tag:nth-child(odd) {
+  transform: translateX(0);
+}
+.tag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  background-color: #0000009d;
+  transition: 0.5s;
+  z-index: 3;
+}
+.tag:hover::before {
+  background-color: #00000000;
+}
+.topbar {
+  width: 100%;
+  height: 62px;
+  background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+  font-family: amine;
+  color: aliceblue;
+  border-bottom: 2px solid aliceblue;
+  border-top: 2px solid aliceblue;
+  box-shadow: 0 0 10px aliceblue;
+  box-sizing: border-box;
+  gap: 15px;
+}
+
+.specialOffer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.remainTime {
+  font-family: khodkar;
+  font-size: 32px;
+  color: rgb(255, 68, 0);
+  order: -1;
+}
+.offerLine {
+  position: absolute;
+  left: -40px;
+  top: 20px;
+  width: 150px;
+  height: 35px;
+  background-color: wheat;
+  box-shadow: 0 0 15px rgb(104, 70, 8) inset;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #000000;
+  font-family: "Baloo 2", sans-serif;
+}
+.offers {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  background: url("../../assest/images/4284.jpg");
+  background-size: cover;
+  background-position: center;
+  box-sizing: border-box;
+  padding: 50px 0;
+  position: relative;
+}
+
+.offer {
+  width: 350px;
+  min-height: 450px;
+  background: url("../../assest/images/OR7W9B0.jpg");
+  background-size: cover;
+  background-position: center;
+  backdrop-filter: blur(10px);
+  border-radius: 55px;
+  box-sizing: border-box;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  gap: 15px;
+}
+.offerImage {
+  width: 100%;
+  height: 300px;
+  object-fit: fill;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: 0.3s;
+  border-radius: 55px;
+  overflow: hidden;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding-bottom: 15px;
+  z-index: 0;
+}
+.offerImage::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1),
+    rgba(0, 0, 0, 0.5),
+    rgba(0, 0, 0, 0)
+  );
+  z-index: -1;
+}
+
+.title {
+  width: 100%;
+  font-size: 17px;
+  color: wheat;
+  line-height: 30px;
+  font-family: yekanB;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  padding: 0 25px 5px 25px;
+}
+.title:hover {
+  color: rgb(255, 255, 255);
+}
+.addToShop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  padding: 5px;
+  width: 90%;
+  height: 40px;
+  border-radius: 35px;
+  background-color: wheat;
+  transition: 0.3s;
+  color: #000000;
+  cursor: pointer;
+  font-size: 23px;
+  font-family: negar;
+}
+.addToShop:hover {
+  background-color: rgb(255, 194, 81);
+  color: #000000;
+}
+.addToShop:active {
+  background-color: #000000;
+  color: #fdfdfd;
+}
+.info {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding-left: 25px;
+  padding-right: 35px;
+  padding-bottom: 15px;
+  gap: 6px;
+  font-family: salamat;
+  font-size: 30px;
+  position: relative;
+}
+.price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  direction: rtl;
+}
+.offerPrice {
+  font-size: 34px;
+  color: aliceblue;
+}
+.toman {
+  font-size: 12px;
+  font-family: google;
+  color: wheat;
+  text-align: start;
+}
+
+.realPrice {
+  color: rgba(193, 188, 249, 0.808);
+  position: absolute;
+  text-decoration: line-through 2px rgba(132, 3, 3, 0.638);
+  top: 25px;
+  left: 50px;
+  font-size: 24px;
+  margin-top: 3px;
+}
+
+.colPreview {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  margin-right: -70px;
+}
+.link {
+  text-decoration: none;
+  color: inherit;
+}
+.adedToCard {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: title;
+  font-size: 30px;
+  background-color: white;
+  border-radius: 0 50px 50px 0;
+  padding: 8px;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  box-shadow: 0 0 15px gray;
+  top: 100px;
+  animation-name: doneAnimation;
+  animation-duration: 5s;
+  transform: translateX(-350px);
+}
+
+.gifContainer {
+  height: 50px;
+  width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.gifContainer img {
+  height: 60px;
+  width: 60px;
+  background-position: center;
+}
+
+@media only screen and (max-width: 500px) {
+  .carts {
+    gap: 20px;
+    padding: 50px 4%;
+    flex-wrap: wrap;
+  }
+  .cart {
+    flex: none;
+    height: fit-content;
+    padding: 8px 8px;
+    gap: 8px;
+    width: 85%;
+  }
+  .cart:hover {
+    flex-grow: none !important;
+  }
+  .cart:focus {
+    flex-grow: none;
+  }
+  .category {
+    transition: 0.5s;
+    width: 95%;
+    height: 100px;
+    font-size: 16px;
+    bottom: 30px;
+  }
+
+  .tag {
+    line-height: 28px;
+    width: 100%;
+    height: 80px;
+    padding: 0 25px;
+  }
+  .tag p {
+    font-size: 14px;
+  }
+
+  .topbar {
+    height: 45px;
+    font-size: 26px;
+    border-bottom-width: 1px;
+  }
+
+  .offerLine {
+    height: 33px;
+    font-size: 22px;
+  }
+
+  .offer {
+    width: fit-content;
+    min-height: 400px;
+    padding: 15px;
+    gap: 10px;
+  }
+  .offerImage {
+    aspect-ratio: 1/1;
+    height: 280px;
+    transition: 0.3s;
+    padding-bottom: 15px;
+  }
+
+  .title {
+    font-size: 16px;
+    line-height: 30px;
+    padding: 0 25px 5px 25px;
+  }
+  .addToShop {
+    padding: 5px;
+    width: 90%;
+    height: 35px;
+    font-size: 21px;
+    font-family: negar;
+  }
+
+  .offerPrice {
+    font-size: 30px;
+  }
+  .toman {
+  }
+  .realPrice {
+    font-size: 21px;
+    margin-top: 3px;
+  }
+}
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+  .categories {
+  }
+  .carts {
+    gap: 20px;
+    padding: 75px 4%;
+    flex-wrap: wrap;
+  }
+  .cart {
+    flex: none;
+    height: fit-content;
+    padding: 10px 10px;
+    gap: 10px;
+    width: 45%;
+  }
+  .cart:hover {
+    flex-grow: 2;
+  }
+  .category {
+    transition: 0.5s;
+    width: 95%;
+    height: 100px;
+    font-size: 16px;
+    bottom: 30px;
+  }
+
+  .tag {
+    box-sizing: border-box;
+    transition: 0.5s;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: bisque;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    line-height: 28px;
+    width: 100%;
+    height: 80px;
+    padding: 0 25px;
+  }
+  .tag p {
+    font-size: 15px;
+  }
+
+  .topbar {
+    height: 50px;
+    font-size: 28px;
+  }
+
+  .offerLine {
+    height: 33px;
+    font-size: 22px;
+  }
+
+  .offer {
+    width: fit-content;
+    min-height: 400px;
+    padding: 15px;
+    gap: 10px;
+  }
+  .offerImage {
+    aspect-ratio: 1/1;
+    height: 280px;
+    transition: 0.3s;
+    padding-bottom: 15px;
+  }
+
+  .title {
+    font-size: 16px;
+    line-height: 30px;
+    padding: 0 25px 5px 25px;
+  }
+  .addToShop {
+    padding: 5px;
+    width: 90%;
+    height: 35px;
+    font-size: 21px;
+    font-family: negar;
+  }
+
+  .offerPrice {
+    font-size: 30px;
+  }
+  .toman {
+  }
+  .realPrice {
+    font-size: 21px;
+    margin-top: 3px;
+  }
+}
+
+@media only screen and (min-width: 751px) and (max-width: 1000px) {
+  .categories {
+  }
+  .carts {
+    gap: 30px;
+    padding: 100px 4%;
+    flex-wrap: wrap;
+  }
+  .cart {
+    flex: none;
+    height: fit-content;
+    padding: 15px 25px;
+    gap: 10px;
+    width: 45%;
+  }
+  .cart:hover {
+    flex-grow: 2;
+  }
+  .category {
+    transition: 0.5s;
+    width: 95%;
+    height: 100px;
+    background-color: hsla(349, 100%, 90%, 0.1);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: wheat;
+    font-size: 18px;
+    font-weight: 200;
+    font-family: farang;
+    position: absolute;
+    bottom: 30px;
+    border-radius: 50px 0;
+    z-index: 5;
+  }
+
+  .tag {
+    box-sizing: border-box;
+    transition: 0.5s;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: bisque;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    line-height: 28px;
+    width: 100%;
+    height: 110px;
+    padding: 0 25px;
+  }
+
+  .topbar {
+    height: 50px;
+    font-size: 30px;
+  }
+
+  .offerLine {
+    height: 33px;
+    font-size: 22px;
+  }
+
+  .offer {
+    width: fit-content;
+    min-height: 400px;
+    padding: 15px;
+    gap: 10px;
+  }
+  .offerImage {
+    aspect-ratio: 1/1;
+    height: 280px;
+    transition: 0.3s;
+    padding-bottom: 15px;
+  }
+
+  .title {
+    font-size: 16px;
+    line-height: 30px;
+    padding: 0 25px 5px 25px;
+  }
+  .addToShop {
+    padding: 5px;
+    width: 90%;
+    height: 35px;
+    font-size: 21px;
+    font-family: negar;
+  }
+
+  .offerPrice {
+    font-size: 30px;
+  }
+  .toman {
+  }
+  .realPrice {
+    font-size: 21px;
+    margin-top: 3px;
+  }
+}
+
+@media only screen and (min-width: 1001px) and (max-width: 1350px) {
+  .categories {
+  }
+  .carts {
+    gap: 30px;
+    padding: 100px 4%;
+  }
+  .cart {
+    flex: 1;
+    height: fit-content;
+    padding: 15px 25px;
+    gap: 10px;
+  }
+  .cart:hover {
+    flex-grow: 2;
+  }
+  .category {
+    transition: 0.5s;
+    width: 95%;
+    height: 100px;
+    background-color: hsla(349, 100%, 90%, 0.1);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: wheat;
+    font-size: 18px;
+    font-weight: 200;
+    font-family: farang;
+    position: absolute;
+    bottom: 30px;
+    border-radius: 50px 0;
+    z-index: 5;
+  }
+
+  .tag {
+    box-sizing: border-box;
+    transition: 0.5s;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: bisque;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    line-height: 28px;
+    width: 100%;
+    height: 110px;
+    padding: 0 25px;
+  }
+
+  .topbar {
+    height: 60px;
+    font-size: 32px;
+  }
+
+  .offerLine {
+    height: 33px;
+    font-size: 22px;
+  }
+
+  .offer {
+    width: 350px;
+    min-height: 450px;
+    padding: 15px;
+    gap: 15px;
+  }
+  .offerImage {
+    width: 100%;
+    transition: 0.3s;
+    padding-bottom: 15px;
+  }
+
+  .title {
+    font-size: 17px;
+    line-height: 30px;
+    padding: 0 25px 5px 25px;
+  }
+  .addToShop {
+    padding: 5px;
+    width: 90%;
+    height: 40px;
+    font-size: 22px;
+    font-family: negar;
+  }
+
+  .offerPrice {
+    font-size: 32px;
+  }
+  .toman {
+  }
+  .realPrice {
+    font-size: 22px;
+    margin-top: 3px;
+  }
+}

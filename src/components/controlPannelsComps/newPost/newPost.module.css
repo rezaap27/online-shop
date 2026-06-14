@@ -1,0 +1,350 @@
+.newFormPost {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.form1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  background-color: rgba(250, 235, 215, 0.889);
+  padding: 50px;
+  width: 100%;
+}
+.fileWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 22px;
+  font-family: yekan;
+  gap: 10px;
+  border: 2px solid rgb(105, 102, 102);
+  border-radius: 5px;
+  padding: 5px;
+  background-color: aliceblue;
+  text-align: center;
+}
+.form1 input {
+  width: 500px;
+  font-size: 25px;
+  font-family: yekan;
+  padding-right: 5px;
+}
+.form1 select {
+  width: 500px;
+  font-size: 25px;
+  font-family: yekan;
+  padding-right: 5px;
+}
+
+.form1 textarea {
+  width: 500px;
+  height: 300px;
+  font-size: 25px;
+  font-family: yekan;
+  padding-right: 5px;
+}
+.preview {
+  display: flex;
+  align-self: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.preview img {
+  width: 200px;
+  height: 200px;
+  background-size: cover;
+}
+.form2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(250, 235, 215, 0.889);
+  padding: 50px;
+  width: 100%;
+}
+.radio {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  direction: ltr;
+  align-self: flex-start;
+}
+.radioCheck {
+  width: 15px;
+  height: 15px;
+  background-color: aliceblue;
+  border: 1px solid gray;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 3px;
+}
+.radioCheck:hover {
+  background-color: rgb(198, 210, 221);
+}
+.radioWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: yekan;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+.form2 input[type="color"] {
+  width: 200px;
+  margin-bottom: 30px;
+}
+.form2 input {
+  width: 500px;
+  font-size: 25px;
+  font-family: yekan;
+  padding-right: 5px;
+}
+.formButton {
+  width: 200px;
+  height: 40px;
+  margin-top: 35px;
+  background-color: yellow;
+  cursor: pointer;
+  font-family: yekan;
+  font-size: 24px;
+  border: 1px solid gray;
+}
+.formButton:hover {
+  background-color: rgb(199, 199, 7);
+}
+.colors {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border: 1px solid gray;
+  border-radius: 4px;
+  width: 100%;
+  min-height: 150px;
+  margin-top: 15px;
+}
+.color {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  font-family: yekan, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  padding: 15px;
+  background-color: rgb(255, 255, 255);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.form3 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(250, 235, 215, 0.889);
+  padding: 50px;
+  margin-top: 20px;
+}
+
+.form3 input {
+  width: 500px;
+  font-size: 25px;
+  font-family: yekan;
+  padding-right: 5px;
+}
+.options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid gray;
+  border-radius: 4px;
+  width: 100%;
+  min-height: 100px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  font-family: yekan, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  padding: 15px;
+  background-color: rgb(255, 255, 255);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.postProduct {
+  width: 300px;
+  height: 60px;
+  margin-top: 35px;
+  background-color: teal;
+  color: azure;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: yekan;
+  font-size: 26px;
+  border: 1px solid gray;
+  margin-bottom: 50px;
+}
+.postProduct:hover {
+  background-color: rgb(13, 167, 167);
+}
+.error {
+  background: red;
+  color: aliceblue;
+  font-family: yekan;
+  font-size: 28px;
+  padding: 20px;
+  margin-top: 5px;
+  text-align: center;
+  width: 100%;
+}
+.formTitle {
+  font-family: title;
+  margin-bottom: 35px;
+  font-size: 30px;
+  background-color: rgb(5, 10, 75);
+  padding: 9px;
+  color: aliceblue;
+  border-radius: 5px;
+}
+.extraExplain {
+  font-family: yekan;
+  font-size: 18px;
+  padding: 25px;
+  background-color: rgb(225, 188, 118);
+  color: rgb(0, 0, 0);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-radius: 10px;
+  margin-top: 30px;
+  line-height: 25px;
+}
+@media only screen and (max-width: 500px) {
+  .postProduct {
+    font-size: 22px;
+    width: 70%;
+    height: 50px;
+  }
+  .form1,
+  .form2,
+  .form3 {
+    box-sizing: border-box;
+    padding: 50px 10px;
+  }
+  .formTitle {
+    font-size: 24px;
+  }
+  .form1 input,
+  .form1 textarea,
+  .form1 select,
+  .form1 .fileWrapper {
+    width: 90%;
+    font-size: 20px;
+    gap: 20px;
+  }
+
+  .form2 input,
+  .form2 textarea,
+  .form2 select {
+    width: 90%;
+    font-size: 20px;
+    gap: 20px;
+  }
+  .form3 input {
+    width: 90%;
+    font-size: 20px;
+    gap: 20px;
+  }
+  .extraExplain {
+    font-size: 16px;
+    width: 80%;
+  }
+  .colors {
+    width: 80%;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .options {
+    width: 80%;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .color {
+    width: 80%;
+  }
+  .option {
+    width: 80%;
+  }
+  .formButton {
+    font-size: 18px;
+  }
+}
+
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+  .form1,
+  .form2,
+  .form3 {
+    box-sizing: border-box;
+    padding: 50px 10px;
+  }
+  .formTitle {
+    font-size: 24px;
+  }
+  .form1 input,
+  .form1 textarea,
+  .form1 select,
+  .form1 .fileWrapper {
+    width: 90%;
+    font-size: 20px;
+    gap: 20px;
+  }
+
+  .form2 input,
+  .form2 textarea,
+  .form2 select {
+    width: 90%;
+    font-size: 20px;
+    gap: 20px;
+  }
+  .form3 input {
+    width: 90%;
+    font-size: 20px;
+    gap: 20px;
+  }
+  .extraExplain {
+    font-size: 16px;
+    width: 80%;
+  }
+  .colors {
+    width: 80%;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .options {
+    width: 80%;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .color {
+    width: 80%;
+  }
+  .option {
+    width: 80%;
+  }
+  .formButton {
+    font-size: 18px;
+  }
+}

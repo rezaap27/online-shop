@@ -1,178 +1,201 @@
-import React from "react";
-import style from "./profile.module.css";
-import trash from "../../assest/icons/icons8-delete-64.png";
-import prf from "../../assest/icons/icons8-male-user-64.png";
-import write from "../../assest/icons/icons8-write-64.png";
-import myPosts from "../../assest/icons/icons8-folder-64.png";
-import userInfo from "../../assest/icons/icons8-profile-64.png";
-import Navbar from "../../components/navbar/Navbar";
-import Header from "../../components/header/Header";
-import pIcon from "../../assest/icons/img.png";
-import pPicture from "../../assest/images/prf-pic.jpg";
+import React, { useEffect } from "react";
+import { currentUser } from "../../redux/features/userProfileSlice";
+import {
+  useDispatch,
+  useSelector,
+} from "../../../node_modules/react-redux/es/exports";
 import { useState } from "react";
-import Post from "../../components/post/Post";
-import Fro from "../../Fro";
-import Write from "../../components/write/Write";
-export default function Profile() {
-  const [options, setOptions] = useState("profile");
-  const [deleteCheck, setDeleteCheck] = useState(false);
-  const handleChange = (event) => {
-    setOptions(event.target.value);
-  };
-  const profileContent = () => {
-    if (options === "profile") {
-      return (
-        <div className={style.profileCart}>
-          <div className={style.profileImg}>
-            <img src={pPicture} alt="" />
-            <img src={pIcon} alt="change profile picture" />
-          </div>
-          <div className={style.profileDetails}>
-            <p>username :</p>
-            <p>number :</p>
-            <p>email :</p>
-          </div>
-        </div>
-      );
-    } else if (options === "delete account") {
-      return (
-        <div className={style.deleteAc}>
-          <p>warning !!!</p>
-          <label>
-            <input
-              onChange={(e) => {
-                if (e.target.checked) {
-                  setDeleteCheck(true);
-                } else {
-                  setDeleteCheck(false);
-                }
-              }}
-              value={deleteCheck}
-              type="checkbox"
-            />
-            Are you sure you want to permanently delete this account?
-            <div className={style.checkbox}>
-              <div></div>
-            </div>
-          </label>
-          <button
-            style={!deleteCheck ? { background: "gray" } : {}}
-            disabled={!deleteCheck ? true : false}
-          >
-            Delete
-          </button>
-        </div>
-      );
-    } else if (options === "my posts") {
-      return (
-        <div className={style.myPosts}>
-          <div className={style.post}>
-            <Post />
-            <i className={`fa-solid fa-trash-can`}></i>
-          </div>
-          <div className={style.post}>
-            <Post />
-            <i className={`fa-solid fa-trash-can`}></i>
-          </div>
-          <div className={style.post}>
-            <Post />
-            <i className={`fa-solid fa-trash-can`}></i>
-          </div>
-        </div>
-      );
-    } else if (options === "write") {
-      return <Write />;
-    } else if (options === "change user info") {
-      return (
-        <div className={style.changeInfo}>
-          <form className={style.CIform} action="">
-            <input type="text" placeholder="new username" />
-            <input type="password" placeholder="currrent password" />
-            <input type="password" placeholder="new password" />
-            <input type="password" placeholder="repeat new password" />
-            <input type="text" placeholder=" new phone number" />
-            <input type="email" placeholder=" new email" />
-            <button>submit</button>
-          </form>
-        </div>
-      );
-    }
-  };
-  return (
-    <>
-      <Header />
-      <Navbar login={false} />
-      <div className={style.profileWrapper}>
-        <div className={style.radioInputs}>
-          <label className={style.radio}>
-            <input
-              value="profile"
-              checked={options === "profile"}
-              type="radio"
-              name="radio"
-              onChange={handleChange}
-            />
-            <div className={style.name}>
-              <p>profile</p>
-              <img src={prf} alt="" />
-            </div>
-          </label>
-          <label className={style.radio}>
-            <input
-              onChange={handleChange}
-              type="radio"
-              name="radio"
-              value="change user info"
-              checked={options === "change user info"}
-            />
-            <div className={style.name}>
-              <p>change user info</p>
-              <img src={userInfo} alt="" />
-            </div>
-          </label>
+import style from "./profile.module.css";
+import { Link } from "../../../node_modules/react-router-dom/dist/index";
+import {
+  getOrders,
+  ordersStatus,
+  selectOrders,
+} from "../../redux/features/allOrdersSlice";
+import {
+  useLocation,
+  useNavigate,
+  useParams,
+} from "../../../node_modules/react-router/dist/index";
 
-          <label className={style.radio}>
-            <input
-              onChange={handleChange}
-              type="radio"
-              name="radio"
-              value="write"
-              checked={options === "write"}
-            />
-            <div className={style.name}>
-              <p>write</p>
-              <img src={write} alt="" />
-            </div>
-          </label>
-          <label className={style.radio}>
-            <input
-              onChange={handleChange}
-              type="radio"
-              name="radio"
-              value="my posts"
-              checked={options === "my posts"}
-            />
-            <div className={style.name}>
-              <p>my posts</p>
-              <img src={myPosts} alt="" />
-            </div>
-          </label>
-          <label className={style.radio}>
-            <input
-              onChange={handleChange}
-              type="radio"
-              name="radio"
-              value="delete account"
-              checked={options === "delete account"}
-            />
-            <div className={style.name}>
-              <p>delete account</p>
-              <img src={trash} alt="" />
-            </div>
-          </label>
+export default function Profile() {
+  const userProfile = useSelector(currentUser);
+  const allOrders = useSelector(selectOrders);
+  const status = useSelector(ordersStatus);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [userOrders, setUO] = useState([]);
+  const moment = require("moment-jalaali");
+  const username = userProfile.user.username;
+  const { section } = useParams();
+  /*const [section, setSection] = useState(
+    location.state === "orders" ? "orders" : "details",
+  );*/
+  console.log(location.state, section);
+  useEffect(() => {
+    if (status === "idle") {
+      dispatch(getOrders());
+    }
+  }, [status]);
+  useEffect(() => {
+    let UO = allOrders.filter((order) => {
+      return order?.user?.username === username;
+    });
+    setUO(UO);
+  }, [allOrders]);
+  function solarDate(ms) {
+    return <div> {moment(ms).format("jYYYY/jM/jD")}</div>;
+  }
+  return (
+    <div className={style.profile}>
+      <div className={style.profileHeader}>
+        <div className={style.name}>
+          {userProfile.details.firstName +
+            " " +
+            userProfile.details.lastName}{" "}
         </div>
-        {profileContent()}
+
+        <div
+          className={style.profileSection}
+          onClick={() => {
+            navigate("/profile/details");
+          }}
+          style={
+            section === "details"
+              ? {
+                  background: "#ffa600ff",
+                  color: "white",
+                  boxShadow: "0 0 15px rgba(248, 188, 83, 1)",
+                }
+              : {}
+          }
+        >
+          مشخصات
+        </div>
+        <div
+          className={style.profileSection}
+          onClick={() => {
+            navigate("/profile/orders");
+          }}
+          style={
+            section === "orders"
+              ? {
+                  background: "#ffa600ff",
+                  color: "white",
+                  boxShadow: "0 0 15px rgba(248, 188, 83, 1)",
+                }
+              : {}
+          }
+        >
+          سفارش ها
+        </div>
+
+        <Link className={style.profileSection} to="/saved">
+          <div
+            style={
+              section === "savedPosts"
+                ? {
+                    background: "#ffa600ff",
+                    color: "white",
+                    boxShadow: "0 0 15px rgba(248, 188, 83, 1)",
+                  }
+                : {}
+            }
+          >
+            {" "}
+            مورد علاقه
+          </div>
+        </Link>
       </div>
-    </>
+      <div className={style.sectionDisplay}>
+        <div
+          className={style.orders}
+          style={section !== "orders" ? { display: "none" } : {}}
+        >
+          {userOrders.length >= 1 ? (
+            userOrders?.map((order) => {
+              return (
+                <div className={style.order}>
+                  <div className={style.orderData}>
+                    <p>شماره سفارش</p>
+                    <p>{order.orderNumber}</p>
+                  </div>
+                  <div className={style.orderData}>
+                    <p>وضعیت سفارش</p>
+                    <p>{order.orderState.state}</p>
+                  </div>
+                  <div className={style.orderData}>
+                    <p>تاریخ ثبت</p>
+                    <p>{solarDate(order.purchusDate)}</p>
+                  </div>
+                  <div
+                    onClick={() => {
+                      navigate("/orderDetails", { state: order });
+                    }}
+                    className={style.moreDetails}
+                  >
+                    اطلاعات بیشتر
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            <div className={style.noOrder}>سفارشی ثبت نشده</div>
+          )}
+        </div>
+        <div
+          className={style.details}
+          style={section !== "details" ? { display: "none" } : {}}
+        >
+          <ul className={style.userData}>
+            <li>
+              <p className={style.detailsTitle}>نام کاربری</p>
+              <p className={style.detailsExp}>{username}</p>
+            </li>
+            <li>
+              <p className={style.detailsTitle}>کد پستی</p>
+              <p className={style.detailsExp}>
+                {userProfile.details.postalCode}
+              </p>
+            </li>
+            <li>
+              <p className={style.detailsTitle}>شماره تلفن</p>
+              <p className={style.detailsExp}>
+                {userProfile.details.phoneNumber}
+              </p>
+            </li>
+            <li>
+              <p className={style.detailsTitle}>استان</p>
+              <p className={style.detailsExp}>{userProfile.details.state}</p>
+            </li>
+            <li>
+              <p className={style.detailsTitle}>شهر</p>
+              <p className={style.detailsExp}> {userProfile.details.city}</p>
+            </li>
+            <li>
+              <p className={style.detailsTitle}>ایمیل</p>
+              <p id={style.email} className={style.detailsExp}>
+                {userProfile.user.email}
+              </p>
+            </li>
+            <li>
+              <p className={style.detailsTitle}>آدرس</p>
+              <p className={style.detailsExp} id={style.address}>
+                {userProfile.details.address}
+              </p>
+            </li>
+            <Link
+              className={style.changeData}
+              to="/setData"
+              state={userProfile}
+            >
+              <div> تغییر و تکمیل اطلاعات</div>
+            </Link>
+          </ul>
+        </div>
+        <div className={style.savedPosts}></div>
+      </div>
+    </div>
   );
 }

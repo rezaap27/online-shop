@@ -1,111 +1,1699 @@
-.footer {
-  height: 30vw;
+.line1 {
   width: 100%;
-  display: flex;
-  position: relative;
-  box-sizing: border-box;
+  height: 15px;
+  background: linear-gradient(to right, #160402 30%, #d00374);
 }
-.sec1,
-.sec2 {
-  width: 50%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 3vw;
-  box-sizing: border-box;
+.line2 {
+  width: 100%;
+  height: 15px;
+  background: linear-gradient(to top, #000000, #817e7e);
 }
-.sec1 {
-  background-color: #ff7a00;
-  font-size: 2.8vw;
-  color: #ffffff;
-  justify-content: space-between;
-}
-.sec1 ul {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  height: 70%;
-  justify-content: space-between;
-  font-family: "Kodchasan", sans-serif;
-  color: #000;
-  font-size: 1.7vw;
+.footer2:has(.info:hover) .info:not(:hover) {
+  filter: grayscale(0.7);
+  opacity: 0.6;
 }
 
-.sec2 {
-  background-color: #ffb000;
+.info {
+  flex: 1;
+  backdrop-filter: blur(5px);
+  box-shadow:
+    0 0 15px rgba(0, 255, 255, 0.777),
+    0 0 5px rgba(248, 255, 255, 0.777),
+    0 0 35px aquamarine inset;
+  display: flex;
+  direction: ltr;
+  flex-direction: column;
   align-items: end;
   justify-content: center;
+  gap: 15px;
+  font-size: 21px;
+  font-family: rezvan;
+  color: gray;
+  transition: 0.2s;
+  box-sizing: border-box;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 1;
+  border-radius: 50px;
+  height: 10vw;
+  border: 1px solid whitesmoke;
+}
+.info p {
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: 0.5s;
+}
+.info:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 15px rgba(0, 255, 255, 0.523),
+    0 0 5px rgba(248, 255, 255, 0.663),
+    0 0 35px rgb(0, 0, 0) inset;
+  color: aliceblue;
+  z-index: 5;
+  backdrop-filter: blur(15px);
+  border: 1px aquamarine;
+}
+
+.info img {
+  width: 35px;
+  height: 35px;
+  filter: drop-shadow(1px 1px 3px rgb(82, 82, 82));
+  cursor: pointer;
+  transition: 0.3s;
+  filter: grayscale(1);
+}
+
+.footer2 {
+  width: 100%;
+  height: 600px;
+  background: url("../../assest/images/abstract-dark-background-with-flowing-colouful-waves\ -\ Copy.jpg");
+  background-position: top;
+  background-size: cover;
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  justify-content: end;
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 50px;
+}
+
+.topbar {
+  width: 100%;
+  height: 62px;
+  background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  font-family: "Righteous", sans-serif;
+  color: rgb(149, 150, 151);
+  box-shadow: 0 0 10px white;
+  box-sizing: border-box;
+  border-bottom: 2px solid white;
+  border-top: 2px solid white;
+  gap: 15px;
+  z-index: 2;
+}
+
+#social {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  font-size: 2vw;
-  gap: 5%;
+  min-height: 10vw;
+  gap: 5px;
+}
+#social p {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  font-size: 28px;
+  width: 100%;
+  text-align: center;
+  color: aliceblue;
+}
+#social:hover p {
+  opacity: 0;
+}
+
+#social img {
+  width: 50px;
+  height: 50px;
+  transform-origin: center;
+}
+#tel {
+  transform: translate(-150px, 150px);
+}
+#insta {
+  transform: translateY(150px);
+}
+#linkd {
+  transform: translateY(150px);
+}
+#wa {
+  transform: translate(150px, 150px);
+}
+#social:hover img {
+  transform: none;
+  filter: contrast(40%);
+}
+#social img:hover {
+  filter: contrast(100%);
+}
+.more img {
+  height: 100px;
+  object-fit: cover;
+}
+
+.more {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  direction: rtl;
+  color: whitesmoke;
+  bottom: 30px;
+  left: 30px;
+}
+
+.hag {
+  position: absolute;
+  font-family: yekanB;
+  font-size: 20px;
+  color: rgb(149, 149, 149);
+  bottom: 20px;
+  left: 35%;
+}
+
+#questions {
+  overflow: hidden;
+  min-height: 10vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+#questions:hover {
+  min-height: 25vw;
+  border-radius: 50px;
+}
+#questions p {
+  transform: translateX(-400px);
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 8px 0;
+  font-size: 22px;
+  border-radius: 5px;
+  border-bottom: 1px solid rgb(70, 70, 70);
+}
+#questions:hover p {
+  transform: translateX(0);
+  color: rgb(255, 255, 255);
+}
+#questions p:hover {
+  color: aquamarine;
+}
+#questions div {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  font-size: 28px;
+  width: 100%;
+  text-align: center;
+  color: aliceblue;
+  transition: 0.3s;
+}
+#questions:hover div {
+  opacity: 0;
+}
+#questions:has(.p:hover) .p:not(:hover) {
+  opacity: 0.3;
+}
+#address {
+  overflow: hidden;
+  min-height: 10vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  flex: 2;
+  padding: 35px;
   box-sizing: border-box;
 }
-.sec2 p {
-  padding: 4%;
-  background-color: #ff7a00;
+#address:hover {
+  min-height: 30vw;
+  border-radius: 50px;
+}
+#address p {
+  transform: translateX(-400px);
+  width: 97%;
+  box-sizing: border-box;
+  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  cursor: default;
+}
+#address:hover p {
+  transform: translateX(0);
+  color: aliceblue;
+}
+#address:has(.wrapper:hover) .wrapper:not(:hover) {
+  opacity: 0.4;
+}
+#address .title {
+  text-align: center;
+  padding: 5px;
+  font-size: 16px;
+  color: rgb(192, 255, 234) !important;
+  font-family: yekanB;
+  width: 50%;
+  border-radius: 0 0 15px 15px;
+  border: 1px solid rgb(192, 255, 234);
+  border-top: none;
+  order: 1;
+  margin-bottom: 15px;
+}
+#address .desc {
+  box-sizing: border-box;
+  padding: 5px 10px;
+  font-family: yekanB;
+  font-size: 20px;
+  border-bottom: 1px solid rgb(192, 255, 234);
   border-radius: 10px;
 }
-.social {
-  display: flex;
-  width: 100%;
-  justify-content: end;
+#add {
+  letter-spacing: -2px;
+  font-size: 15px !important;
+  line-height: 23px;
 }
-.social img {
-  width: 7vw;
-}
-
-.img {
+#address div {
   position: absolute;
-  width: 25%;
-  height: 70%;
-  height: auto;
-  top: calc(50% - 35%);
-  left: calc(50% - 12.5%);
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  font-size: 28px;
+  width: 100%;
+  text-align: center;
+  color: aliceblue;
+  transition: 0.3s;
 }
-.controlPanel {
-  color: rgb(255, 255, 255);
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: 1.5vw;
-  text-decoration: none;
-  font-weight: 100;
+#address:hover div {
+  opacity: 0;
 }
-
-@media only screen and (min-width: 450px) and (max-width: 850px) {
-  .sec1 {
-    background-color: #ff7a00;
-    font-size: 2.5vw;
-    color: #ffffff;
-    justify-content: space-between;
+/* Extra small devices (phones, 600px and down) */
+@media only screen and (max-width: 600px) {
+  .footer2:has(.info:hover) .info:not(:hover) {
+    filter: grayscale(0);
+    opacity: 1;
   }
-  .sec1 ul {
+
+  .info {
+    flex: 1 !important;
+    width: 80vw;
+    backdrop-filter: blur(5px);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.777),
+      0 0 5px rgba(248, 255, 255, 0.777),
+      0 0 35px aquamarine inset;
     display: flex;
+    direction: ltr;
     flex-direction: column;
-    height: 70%;
-    justify-content: space-between;
-    font-family: "Kodchasan", sans-serif;
-    color: #000;
-    font-size: 1.8vw;
-  }
-
-  .sec2 {
-    background-color: #ffb000;
     align-items: end;
     justify-content: center;
-    font-size: 2.5vw;
-    gap: 10%;
+    gap: 15px;
+    font-size: 21px;
+    font-family: rezvan;
+    color: gray;
+    transition: 0.2s;
+    box-sizing: border-box;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+    border-radius: 50px;
+    height: 10vw;
+    border: 1px solid whitesmoke;
+  }
+  .info p {
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: 0.5s;
+  }
+  .info:hover {
+    transform: scale(1);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.777),
+      0 0 5px rgba(248, 255, 255, 0.777),
+      0 0 35px aquamarine inset;
+    color: aliceblue;
+    z-index: initial;
+    backdrop-filter: blur(5px);
+    border: 1px solid whitesmoke;
+  }
+
+  .info img {
+    filter: drop-shadow(1px 1px 3px rgb(82, 82, 82));
+    cursor: pointer;
+    transition: 0.3s;
+    filter: grayscale(1);
+  }
+
+  .footer2 {
+    height: fit-content;
+    background: url("../../assest/images/abstract-dark-background-with-flowing-colouful-waves\ -\ Copy.jpg");
+    background-position: top;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    justify-content: end;
+    position: relative;
+    box-sizing: border-box;
+    padding: 50px 20px;
+  }
+
+  .topbar {
+    width: 100%;
+    height: 62px;
+    background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-family: "Righteous", sans-serif;
+    color: rgb(149, 150, 151);
+    box-shadow: 0 0 10px white;
+    box-sizing: border-box;
+    border-bottom: 2px solid white;
+    border-top: 2px solid white;
+    gap: 15px;
+    z-index: 2;
+  }
+  #social {
+    min-height: fit-content;
+    gap: 10px;
+    padding-top: 60px;
+  }
+  #social p {
+    position: absolute;
+    left: initial;
+    top: 15px;
+    transform: translateX(0) translateY(0);
+    font-size: 24px;
+    color: aquamarine;
+  }
+  #social:hover p {
+    opacity: 1;
+  }
+
+  #social img {
+    width: 45px;
+    height: 45px;
+    transform-origin: center;
+    filter: contrast(100%);
+  }
+  #tel {
+    transform: translate(0);
+  }
+  #insta {
+    transform: translateY(0);
+  }
+  #linkd {
+    transform: translateY(0);
+  }
+  #wa {
+    transform: translate(0);
+  }
+  #social:hover img {
+    transform: none;
+    filter: initial;
+  }
+  #social img:hover {
+    filter: initial;
+  }
+  .more img {
+    height: 80px;
+    object-fit: cover;
+  }
+
+  .more {
+    position: static;
+    display: flex;
+    align-items: center;
+    direction: rtl;
+    color: whitesmoke;
+  }
+
+  .hag {
+    position: static;
+    font-family: yekanB;
+    font-size: 14px;
+    text-align: center;
+    color: rgb(149, 149, 149);
+  }
+
+  #questions {
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  #questions:hover {
+    border-radius: 50px;
+  }
+  #questions p {
+    transform: translateX(-0);
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 10px 0;
+    font-size: 23px;
+    border-radius: 5px;
+    border-bottom: 1px solid rgb(70, 70, 70);
+    color: rgb(255, 255, 255);
+  }
+  #questions:hover p {
+    transform: translateX(0);
+    color: rgb(255, 255, 255);
+  }
+  #questions p:hover {
+    color: aquamarine;
+  }
+  #questions div {
+    position: static;
+    transform: translateX(0%) translateY(0%);
+    font-size: 24px;
+    color: aquamarine;
+    transition: 0.3s;
+    margin-bottom: 30px;
+  }
+  #questions:hover div {
+    opacity: 1;
+  }
+  #questions:has(.p:hover) .p:not(:hover) {
+    opacity: 1;
+  }
+  #address {
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 35px;
     box-sizing: border-box;
   }
-  .sec2 p {
-    padding: 4%;
-    background-color: #ff7a00;
-    border-radius: 10px;
+  #address:hover {
+    border-radius: 50px;
   }
-  .social img {
-    width: 6.5vw;
+  #address p {
+    transform: translateX(0);
+    width: 97%;
+    box-sizing: border-box;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    cursor: default;
+    color: aliceblue;
+
   }
-  .social {
-    gap: 2vw;
+  #address:hover p {
+    transform: translateX(0);
+    color: aliceblue;
+  }
+  #address:has(.wrapper:hover) .wrapper:not(:hover) {
+    opacity: 1;
+  }
+  #address .title {
+    text-align: center;
+    padding: 5px;
+    font-size: 16px;
+    color: rgb(192, 255, 234) !important;
+    font-family: yekanB;
+    width: 50%;
+    border-radius: 0 0 15px 15px;
+    border: 1px solid rgb(192, 255, 234);
+    border-top: none;
+    order: 1;
+    margin-bottom: 15px;
+  }
+  #address .desc {
+    box-sizing: border-box;
+    padding: 5px 10px;
+    font-family: yekanB;
+    font-size: 20px;
+    border-bottom: 1px solid rgb(192, 255, 234);
+    border-radius: 10px; text-align: center;
+    word-break: break-all;
+  }
+  #add {
+    letter-spacing: -2px;
+    font-size: 15px !important;
+    line-height: 20px;
+  }
+  #address div {
+    position: static;
+    transform: translateX(-0%) translateY(-0%);
+    font-size: 24px;
+    width: 100%;
+    margin-bottom: 30px;
+    text-align: center;
+    color: aquamarine;
+    transition: 0.3s;
+  }
+  #address:hover div {
+    opacity: 1;
   }
 }
-@media only screen and (max-width: 450px) {
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media only screen and (min-width: 600px) {
+  .footer2:has(.info:hover) .info:not(:hover) {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+
+  .info {
+    flex: 1 !important;
+    width: 400px;
+    backdrop-filter: blur(5px);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.777),
+      0 0 5px rgba(248, 255, 255, 0.777),
+      0 0 35px aquamarine inset;
+    display: flex;
+    direction: ltr;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
+    gap: 15px;
+    font-size: 21px;
+    font-family: rezvan;
+    color: gray;
+    transition: 0.2s;
+    box-sizing: border-box;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+    border-radius: 50px;
+    height: 10vw;
+    border: 1px solid whitesmoke;
+  }
+  .info p {
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: 0.5s;
+  }
+  .info:hover {
+    transform: scale(1);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.777),
+      0 0 5px rgba(248, 255, 255, 0.777),
+      0 0 35px aquamarine inset;
+    color: aliceblue;
+    z-index: initial;
+    backdrop-filter: blur(5px);
+    border: 1px solid whitesmoke;
+  }
+
+  .info img {
+    width: 35px;
+    height: 35px;
+    filter: drop-shadow(1px 1px 3px rgb(82, 82, 82));
+    cursor: pointer;
+    transition: 0.3s;
+    filter: grayscale(1);
+  }
+
+  .footer2 {
+    height: fit-content;
+    background: url("../../assest/images/abstract-dark-background-with-flowing-colouful-waves\ -\ Copy.jpg");
+    background-position: top;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    justify-content: end;
+    position: relative;
+    box-sizing: border-box;
+    padding: 100px 50px;
+  }
+
+  .topbar {
+    width: 100%;
+    height: 62px;
+    background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-family: "Righteous", sans-serif;
+    color: rgb(149, 150, 151);
+    box-shadow: 0 0 10px white;
+    box-sizing: border-box;
+    border-bottom: 2px solid white;
+    border-top: 2px solid white;
+    gap: 15px;
+    z-index: 2;
+  }
+  #social {
+    min-height: fit-content;
+    gap: 15px;
+    padding-top: 60px;
+  }
+  #social p {
+    position: absolute;
+    left: initial;
+    top: 15px;
+    transform: translateX(0) translateY(0);
+    font-size: 26px;
+    color: aquamarine;
+  }
+  #social:hover p {
+    opacity: 1;
+  }
+
+  #social img {
+    width: 60px;
+    height: 60px;
+    transform-origin: center;
+    filter: contrast(100%);
+  }
+  #tel {
+    transform: translate(0);
+  }
+  #insta {
+    transform: translateY(0);
+  }
+  #linkd {
+    transform: translateY(0);
+  }
+  #wa {
+    transform: translate(0);
+  }
+  #social:hover img {
+    transform: none;
+    filter: initial;
+  }
+  #social img:hover {
+    filter: initial;
+  }
+  .more img {
+    height: 100px;
+    object-fit: cover;
+  }
+
+  .more {
+    position: static;
+    display: flex;
+    align-items: center;
+    direction: rtl;
+    color: whitesmoke;
+  }
+
+  .hag {
+    position: static;
+    font-family: yekanB;
+    font-size: 20px;
+    color: rgb(149, 149, 149);
+  }
+
+  #questions {
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  #questions:hover {
+    border-radius: 50px;
+  }
+  #questions p {
+    transform: translateX(-0);
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 10px 0;
+    font-size: 24px;
+    border-radius: 5px;
+    border-bottom: 1px solid rgb(70, 70, 70);
+    color: rgb(255, 255, 255);
+  }
+  #questions:hover p {
+    transform: translateX(0);
+    color: rgb(255, 255, 255);
+  }
+  #questions p:hover {
+    color: aquamarine;
+  }
+  #questions div {
+    position: static;
+    transform: translateX(0%) translateY(0%);
+    font-size: 28px;
+    color: aquamarine;
+    transition: 0.3s;
+    margin-bottom: 30px;
+  }
+  #questions:hover div {
+    opacity: 1;
+  }
+  #questions:has(.p:hover) .p:not(:hover) {
+    opacity: 1;
+  }
+  #address {
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 35px;
+    box-sizing: border-box;
+  }
+  #address:hover {
+    border-radius: 50px;
+  }
+  #address p {
+    transform: translateX(0);
+    width: 97%;
+    box-sizing: border-box;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    cursor: default;
+    color: aliceblue;
+  }
+  #address:hover p {
+    transform: translateX(0);
+    color: aliceblue;
+  }
+  #address:has(.wrapper:hover) .wrapper:not(:hover) {
+    opacity: 1;
+  }
+  #address .title {
+    text-align: center;
+    padding: 5px;
+    font-size: 16px;
+    color: rgb(192, 255, 234) !important;
+    font-family: yekanB;
+    width: 50%;
+    border-radius: 0 0 15px 15px;
+    border: 1px solid rgb(192, 255, 234);
+    border-top: none;
+    order: 1;
+    margin-bottom: 15px;
+  }
+  #address .desc {
+    box-sizing: border-box;
+    padding: 5px 10px;
+    font-family: yekanB;
+    font-size: 20px;
+    border-bottom: 1px solid rgb(192, 255, 234);
+    border-radius: 10px;
+  }
+  #add {
+    letter-spacing: -2px;
+    font-size: 15px !important;
+    line-height: 23px;
+  }
+  #address div {
+    position: static;
+    transform: translateX(-0%) translateY(-0%);
+    font-size: 28px;
+    width: 100%;
+    margin-bottom: 30px;
+    text-align: center;
+    color: aquamarine;
+    transition: 0.3s;
+  }
+  #address:hover div {
+    opacity: 1;
+  }
+}
+
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (min-width: 768px) {
+  .footer2:has(.info:hover) .info:not(:hover) {
+    filter: grayscale(0.7);
+    opacity: 0.6;
+  }
+
+  .info {
+    flex: 1;
+    backdrop-filter: blur(5px);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.777),
+      0 0 5px rgba(248, 255, 255, 0.777),
+      0 0 35px aquamarine inset;
+    display: flex;
+    direction: ltr;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
+    gap: 15px;
+    font-size: 21px;
+    font-family: rezvan;
+    color: gray;
+    transition: 0.8s;
+    box-sizing: border-box;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+    border-radius: 50px;
+    height: 10vw;
+    border: 1px solid whitesmoke;
+  }
+  .info p {
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: 0.4s;
+  }
+  .info:hover {
+    transform: scale(1.1);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.523),
+      0 0 5px rgba(248, 255, 255, 0.663),
+      0 0 35px rgb(0, 0, 0) inset;
+    color: aliceblue;
+    z-index: 5;
+    backdrop-filter: blur(15px);
+    border: 1px aquamarine;
+  }
+
+  .info img {
+    filter: drop-shadow(1px 1px 3px rgb(82, 82, 82));
+    cursor: pointer;
+    transition: 0.3s;
+    filter: grayscale(1);
+  }
+
+  .footer2 {
+    width: 100%;
+    height: 400px;
+    background: url("../../assest/images/abstract-dark-background-with-flowing-colouful-waves\ -\ Copy.jpg");
+    background-position: top;
+    background-size: cover;
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    align-items: center;
+    justify-content: end;
+    position: relative;
+    box-sizing: border-box;
+    padding: 50px !important;
+  }
+
+  .topbar {
+    width: 100%;
+    height: 45px;
+    font-size: 24px;
+
+    background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Righteous", sans-serif;
+    color: rgb(149, 150, 151);
+    box-shadow: 0 0 10px white;
+    box-sizing: border-box;
+    border-bottom: 2px solid white;
+    border-top: 2px solid white;
+    gap: 15px;
+    z-index: 2;
+  }
+
+  #social {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 10vw;
+    gap: 5px;
+    padding: 0;
+  }
+  #social p {
+    position: absolute;
+    top: 40%;
+    font-size: 18px;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+  }
+  #social:hover p {
+    opacity: 0;
+  }
+
+  #social img {
+    width: 28px !important;
+    height: 28px !important;
+    transform-origin: center;
+  }
+  #tel {
+    transform: translate(-150px, 150px);
+  }
+  #insta {
+    transform: translateY(150px);
+  }
+  #linkd {
+    transform: translateY(150px);
+  }
+  #wa {
+    transform: translate(150px, 150px);
+  }
+  #social:hover img {
+    transform: none;
+    filter: contrast(40%);
+  }
+  #social img:hover {
+    filter: contrast(100%);
+  }
+  .more img {
+    height: 60px !important;
+    object-fit: cover;
+  }
+
+  .more {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    direction: rtl;
+    color: whitesmoke;
+    bottom: 30px;
+    left: 30px;
+  }
+
+  .hag {
+    position: absolute;
+    font-family: yekanB;
+    font-size: 13px;
+    color: rgb(149, 149, 149);
+    bottom: 20px;
+    left: 35%;
+  }
+
+  #questions {
+    overflow: hidden;
+    min-height: 10vw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 15px;
+  }
+
+  #questions:hover {
+    border-radius: 50px;
+    min-height: fit-content;
+  }
+  #questions p {
+    transform: translateX(-500px);
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 8px 0;
+    font-size: 18px;
+    border-radius: 5px;
+    border-bottom: 1px solid rgb(70, 70, 70);
+  }
+  #questions:hover p {
+    transform: translateX(0);
+    color: rgb(255, 255, 255);
+  }
+  #questions p:hover {
+    color: aquamarine;
+  }
+  #questions div {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    font-size: 18px;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+    transition: 0.3s;
+  }
+  #questions:hover div {
+    opacity: 0;
+  }
+  #questions:has(.p:hover) .p:not(:hover) {
+    opacity: 0.3;
+  }
+  #address {
+    overflow: hidden;
+    min-height: 10vw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex: 2;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  #address:hover {
+    min-height: fit-content;
+    border-radius: 50px;
+  }
+  #address p {
+    transform: translateX(-400px);
+    width: 97%;
+    box-sizing: border-box;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    cursor: default;
+  }
+  #address:hover p {
+    transform: translateX(0);
+    color: aliceblue;
+  }
+  #address:has(.wrapper:hover) .wrapper:not(:hover) {
+    opacity: 0.4;
+  }
+  #address .title {
+    text-align: center;
+    padding: 5px;
+    font-size: 12px !important;
+    margin-bottom: 5px;
+    color: rgb(192, 255, 234) !important;
+    font-family: yekanB;
+    width: 50%;
+    border-radius: 0 0 15px 15px;
+    border: 1px solid rgb(192, 255, 234);
+    border-top: none;
+    order: 1;
+  }
+  #address .desc {
+    box-sizing: border-box;
+    padding: 5px 10px;
+    font-family: yekanB;
+    font-size: 12px;
+    border-bottom: 1px solid rgb(192, 255, 234);
+    border-radius: 10px;
+  }
+
+  #add {
+    letter-spacing: -2px;
+    font-size: 10px !important;
+    line-height: 14px;
+  }
+  #address div {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    font-size: 24px;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+    transition: 0.3s;
+  }
+  #address:hover div {
+    opacity: 0;
+  }
+}
+
+/* Large devices (laptops/desktops, 992px and up) */
+@media only screen and (min-width: 992px) {
+  .footer2:has(.info:hover) .info:not(:hover) {
+    filter: grayscale(0.7);
+    opacity: 0.6;
+  }
+
+  .info {
+    flex: 1;
+    backdrop-filter: blur(5px);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.777),
+      0 0 5px rgba(248, 255, 255, 0.777),
+      0 0 35px aquamarine inset;
+    display: flex;
+    direction: ltr;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
+    gap: 15px;
+    font-size: 21px;
+    font-family: rezvan;
+    color: gray;
+    transition: 0.8s;
+    box-sizing: border-box;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+    border-radius: 50px;
+    height: 10vw;
+    border: 1px solid whitesmoke;
+  }
+  .info p {
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: 0.4s;
+  }
+  .info:hover {
+    transform: scale(1.1);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.523),
+      0 0 5px rgba(248, 255, 255, 0.663),
+      0 0 35px rgb(0, 0, 0) inset;
+    color: aliceblue;
+    z-index: 5;
+    backdrop-filter: blur(15px);
+    border: 1px aquamarine;
+  }
+
+  .info img {
+    filter: drop-shadow(1px 1px 3px rgb(82, 82, 82));
+    cursor: pointer;
+    transition: 0.3s;
+    filter: grayscale(1);
+  }
+
+  .footer2 {
+    width: 100%;
+    height: 500px;
+    background: url("../../assest/images/abstract-dark-background-with-flowing-colouful-waves\ -\ Copy.jpg");
+    background-position: top;
+    background-size: cover;
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    align-items: center;
+    justify-content: end;
+    position: relative;
+    box-sizing: border-box;
+    padding: 50px !important;
+  }
+
+  .topbar {
+    width: 100%;
+    height: 52px;
+    font-size: 28px;
+
+    background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Righteous", sans-serif;
+    color: rgb(149, 150, 151);
+    box-shadow: 0 0 10px white;
+    box-sizing: border-box;
+    border-bottom: 2px solid white;
+    border-top: 2px solid white;
+    gap: 15px;
+    z-index: 2;
+  }
+
+  #social {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 10vw;
+    gap: 5px;
+    padding: 0;
+  }
+  #social p {
+    position: absolute;
+    top: 40%;
+    font-size: 22px;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+  }
+  #social:hover p {
+    opacity: 0;
+  }
+
+  #social img {
+    width: 40px !important;
+    height: 40px !important;
+    transform-origin: center;
+  }
+  #tel {
+    transform: translate(-150px, 150px);
+  }
+  #insta {
+    transform: translateY(150px);
+  }
+  #linkd {
+    transform: translateY(150px);
+  }
+  #wa {
+    transform: translate(150px, 150px);
+  }
+  #social:hover img {
+    transform: none;
+    filter: contrast(40%);
+  }
+  #social img:hover {
+    filter: contrast(100%);
+  }
+  .more img {
+    height: 80px !important;
+    object-fit: cover;
+  }
+
+  .more {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    direction: rtl;
+    color: whitesmoke;
+    bottom: 30px;
+    left: 30px;
+  }
+
+  .hag {
+    position: absolute;
+    font-family: yekanB;
+    font-size: 18px;
+    color: rgb(149, 149, 149);
+    bottom: 20px;
+    left: 35%;
+  }
+
+  #questions {
+    overflow: hidden;
+    min-height: 10vw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  #questions:hover {
+    border-radius: 50px;
+    min-height: fit-content;
+  }
+  #questions p {
+    transform: translateX(-500px);
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 8px 0;
+    font-size: 18px;
+    border-radius: 5px;
+    border-bottom: 1px solid rgb(70, 70, 70);
+  }
+  #questions:hover p {
+    transform: translateX(0);
+    color: rgb(255, 255, 255);
+  }
+  #questions p:hover {
+    color: aquamarine;
+  }
+  #questions div {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    font-size: 24px;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+    transition: 0.3s;
+  }
+  #questions:hover div {
+    opacity: 0;
+  }
+  #questions:has(.p:hover) .p:not(:hover) {
+    opacity: 0.3;
+  }
+  #address {
+    overflow: hidden;
+    min-height: 10vw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex: 2;
+    padding: 35px;
+    box-sizing: border-box;
+  }
+  #address:hover {
+    min-height: fit-content;
+    border-radius: 50px;
+  }
+  #address p {
+    transform: translateX(-400px);
+    width: 97%;
+    box-sizing: border-box;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    cursor: default;
+  }
+  #address:hover p {
+    transform: translateX(0);
+    color: aliceblue;
+  }
+  #address:has(.wrapper:hover) .wrapper:not(:hover) {
+    opacity: 0.4;
+  }
+  #address .title {
+    text-align: center;
+    padding: 5px;
+    font-size: 14px !important;
+    color: rgb(192, 255, 234) !important;
+    font-family: yekanB;
+    width: 50%;
+    border-radius: 0 0 15px 15px;
+    border: 1px solid rgb(192, 255, 234);
+    border-top: none;
+    order: 1;
+    margin-bottom: 15px;
+  }
+  #address .desc {
+    box-sizing: border-box;
+    padding: 5px 10px;
+    font-family: yekanB;
+    font-size: 16px;
+    border-bottom: 1px solid rgb(192, 255, 234);
+    border-radius: 10px;
+  }
+
+  #add {
+    letter-spacing: -2px;
+    font-size: 14px !important;
+    line-height: 23px;
+  }
+  #address div {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    font-size: 24px;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+    transition: 0.3s;
+  }
+  #address:hover div {
+    opacity: 0;
+  }
+}
+
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+@media only screen and (min-width: 1200px) {
+  .footer2:has(.info:hover) .info:not(:hover) {
+    filter: grayscale(0.7);
+    opacity: 0.6;
+  }
+
+  .info {
+    flex: 1;
+    backdrop-filter: blur(5px);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.777),
+      0 0 5px rgba(248, 255, 255, 0.777),
+      0 0 35px aquamarine inset;
+    display: flex;
+    direction: ltr;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
+    gap: 15px;
+    font-size: 21px;
+    font-family: rezvan;
+    color: gray;
+    transition: 0.8s;
+    box-sizing: border-box;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+    border-radius: 50px;
+    height: 10vw;
+    border: 1px solid whitesmoke;
+  }
+  .info p {
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: 0.4s;
+  }
+  .info:hover {
+    transform: scale(1.1);
+    box-shadow:
+      0 0 15px rgba(0, 255, 255, 0.523),
+      0 0 5px rgba(248, 255, 255, 0.663),
+      0 0 35px rgb(0, 0, 0) inset;
+    color: aliceblue;
+    z-index: 5;
+    backdrop-filter: blur(15px);
+    border: 1px aquamarine;
+  }
+
+  .info img {
+    filter: drop-shadow(1px 1px 3px rgb(82, 82, 82));
+    cursor: pointer;
+    transition: 0.3s;
+    filter: grayscale(1);
+  }
+
+  .footer2 {
+    width: 100%;
+    height: 650px;
+    background: url("../../assest/images/abstract-dark-background-with-flowing-colouful-waves\ -\ Copy.jpg");
+    background-position: top;
+    background-size: cover;
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    align-items: center;
+    justify-content: end;
+    position: relative;
+    box-sizing: border-box;
+    padding: 50px !important;
+  }
+
+  .topbar {
+    width: 100%;
+    height: 62px;
+    background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-family: "Righteous", sans-serif;
+    color: rgb(149, 150, 151);
+    box-shadow: 0 0 10px white;
+    box-sizing: border-box;
+    border-bottom: 2px solid white;
+    border-top: 2px solid white;
+    gap: 15px;
+    z-index: 2;
+  }
+
+  #social {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 10vw;
+    gap: 5px;
+  }
+  #social p {
+    position: absolute;
+    top: 40%;
+    font-size: 28px;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+    padding: 0;
+  }
+  #social:hover p {
+    opacity: 0;
+  }
+
+  #social img {
+    width: 55px !important;
+    height: 55px !important;
+    transform-origin: center;
+  }
+  #tel {
+    transform: translate(-150px, 150px);
+  }
+  #insta {
+    transform: translateY(150px);
+  }
+  #linkd {
+    transform: translateY(150px);
+  }
+  #wa {
+    transform: translate(150px, 150px);
+  }
+  #social:hover img {
+    transform: none;
+    filter: contrast(40%);
+  }
+  #social img:hover {
+    filter: contrast(100%);
+  }
+  .more img {
+    height: 100px !important;
+    object-fit: cover;
+  }
+
+  .more {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    direction: rtl;
+    color: whitesmoke;
+    bottom: 30px;
+    left: 30px;
+  }
+
+  .hag {
+    position: absolute;
+    font-family: yekanB;
+    font-size: 22px;
+    color: rgb(149, 149, 149);
+    bottom: 20px;
+    left: 35%;
+  }
+
+  #questions {
+    overflow: hidden;
+    min-height: 10vw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  #questions:hover {
+    border-radius: 50px;
+    min-height: fit-content;
+  }
+  #questions p {
+    transform: translateX(-500px);
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 8px 0;
+    font-size: 24px;
+    border-radius: 5px;
+    border-bottom: 1px solid rgb(70, 70, 70);
+  }
+  #questions:hover p {
+    transform: translateX(0);
+    color: rgb(255, 255, 255);
+  }
+  #questions p:hover {
+    color: aquamarine;
+  }
+  #questions div {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    font-size: 28px;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+    transition: 0.3s;
+  }
+  #questions:hover div {
+    opacity: 0;
+  }
+  #questions:has(.p:hover) .p:not(:hover) {
+    opacity: 0.3;
+  }
+  #address {
+    overflow: hidden;
+    min-height: 10vw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex: 2;
+    padding: 35px;
+    box-sizing: border-box;
+  }
+  #address:hover {
+    min-height: fit-content;
+    border-radius: 50px;
+  }
+  #address p {
+    transform: translateX(-400px);
+    width: 97%;
+    box-sizing: border-box;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    cursor: default;
+  }
+  #address:hover p {
+    transform: translateX(0);
+    color: aliceblue;
+  }
+  #address:has(.wrapper:hover) .wrapper:not(:hover) {
+    opacity: 0.4;
+  }
+  #address .title {
+    text-align: center;
+    padding: 5px;
+    font-size: 18px !important;
+    color: rgb(192, 255, 234) !important;
+    font-family: yekanB;
+    width: 50%;
+    border-radius: 0 0 15px 15px;
+    border: 1px solid rgb(192, 255, 234);
+    border-top: none;
+    order: 1;
+    margin-bottom: 15px;
+  }
+  #address .desc {
+    box-sizing: border-box;
+    padding: 5px 10px;
+    font-family: yekanB;
+    font-size: 24px;
+    border-bottom: 1px solid rgb(192, 255, 234);
+    border-radius: 10px;
+  }
+  #add {
+    letter-spacing: -2px;
+    font-size: 20px !important;
+    line-height: 23px;
+  }
+  #address div {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    font-size: 32px;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+    transition: 0.3s;
+  }
+  #address:hover div {
+    opacity: 0;
+  }
 }

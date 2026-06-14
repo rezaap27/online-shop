@@ -1,0 +1,426 @@
+.manageCommentsWrapper {
+  min-height: 100vh;
+  width: 90%;
+  display: flex;
+  flex-wrap: wrap;
+  background-color: bisque;
+  gap: 6px;
+  padding-bottom: 50px;
+  padding-top: 50px;
+  margin-bottom: 20px;
+  flex-direction: column;
+  align-items: center;
+}
+.comments {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  padding: 45px 30px;
+  width: 70%;
+  background-color: rgb(21, 51, 69);
+  border-radius: 15px;
+}
+.comment {
+  width: 80%;
+  border-radius: 10px;
+  padding: 10px;
+  background-color: rgb(255, 255, 255);
+  font-size: 19px;
+  display: flex;
+  flex-direction: column;
+  font-family: yekan, Arial, Helvetica, sans-serif;
+  gap: 15px;
+  min-height: 120px;
+  position: relative;
+}
+.commentRow {
+  width: 100%;
+  min-height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.commentRow:nth-child(1) {
+  flex: 1;
+}
+.commentRow:nth-child(2) {
+  flex: 3;
+}
+.autor {
+  color: rgb(84, 82, 82);
+  font-family: yekan;
+  padding: 10px;
+  background-color: rgb(219, 240, 245);
+  border-radius: 6px;
+}
+.date {
+  font-size: 16px;
+  color: gray;
+  font-family: negar;
+  align-self: flex-start;
+}
+.commentManage {
+  display: flex;
+  align-self: flex-end;
+  gap: 5px;
+}
+.approval {
+  border: 2px solid rgb(100, 201, 167);
+  color: rgb(100, 201, 167);
+  padding: 8px;
+  border-radius: 8px;
+  background-color: rgba(100, 201, 167, 0.087);
+  transition: 0.3s;
+  cursor: pointer;
+}
+.approval:hover {
+  background-color: rgb(100, 201, 167);
+  color: aliceblue;
+}
+.delete {
+  border: 2px solid rgb(204, 18, 18);
+  color: rgb(204, 18, 18);
+  padding: 8px;
+  border-radius: 8px;
+  background-color: rgba(248, 33, 33, 0.117);
+  transition: 0.3s;
+  cursor: pointer;
+}
+.delete:hover {
+  background-color: rgb(248, 33, 33);
+  color: white;
+}
+.postLink {
+  position: absolute;
+  left: 25px;
+  bottom: -33px;
+  background-color: cadetblue;
+  color: aliceblue;
+  padding: 6px 10px;
+  border-radius: 0 0 8px 8px;
+  cursor: pointer;
+  border: 2px solid white;
+  border-top: none;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+.replay {
+  position: absolute;
+  left: 155px;
+  bottom: -33px;
+  background-color: cadetblue;
+  color: aliceblue;
+  padding: 6px 10px;
+  border-radius: 0 0 8px 8px;
+  cursor: pointer;
+  border: 2px solid white;
+  border-top: none;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+.deleteReplay {
+  position: absolute;
+  left: 283px;
+  bottom: -33px;
+  background-color: cadetblue;
+  color: aliceblue;
+  padding: 6px 10px;
+  border-radius: 0 0 8px 8px;
+  cursor: pointer;
+  border: 2px solid white;
+  border-top: none;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+.postLink:hover {
+  background-color: rgb(66, 110, 111);
+}
+.commentText {
+  margin-right: 10px;
+  font-size: 20px;
+  font-family: title;
+}
+.fetchErr {
+  margin-top: 20px;
+  font-size: 24px;
+  color: rgb(255, 255, 208);
+  font-family: "Montserrat Alternates", sans-serif;
+  font-weight: 200;
+  background-color: rgba(0, 0, 0, 0.556);
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid wheat;
+  font-family: yekan;
+}
+.lastCheckWrapper {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 25000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.393);
+  width: 100vw;
+  height: 100vh;
+}
+.lastCheck {
+  width: 350px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: title;
+  font-size: 22px;
+  gap: 35px;
+  background-color: rgb(255, 255, 255);
+  border-radius: 10px;
+}
+.lastCheck .buttons {
+  display: flex;
+  gap: 10px;
+}
+.lastCheck button {
+  font-family: yekan;
+  font-size: 18px;
+  width: 120px;
+  padding: 5px;
+  border: none;
+  background-color: gray;
+  color: aliceblue;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.lastCheck button:nth-child(1) {
+  background-color: rgb(184, 7, 7);
+}
+.replayWrapper {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.488);
+  top: 0;
+  right: 0;
+  z-index: 50;
+}
+.replayInput {
+  width: 350px;
+  height: 100px;
+  resize: none;
+  border: none;
+  border-radius: 5px;
+  font-family: yekan;
+  padding: 5px;
+  font-size: 18px;
+}
+.replayInput:focus {
+outline: none;
+}
+.replayButtons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.replayButtons button {
+  text-align: center;
+  padding: 5px 15px;
+  font-family: yekan;
+  font-size: 19px;
+  border: none;
+  background-color: antiquewhite;
+}
+@media only screen and (max-width: 500px) {
+  .comments {
+    padding: 35px 15px;
+    width: 85%;
+  }
+  .comment {
+    width: 95%;
+    font-size: 16px;
+  }
+  .commentRow:nth-child(1) {
+    flex: 1;
+  }
+  .commentRow:nth-child(2) {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .date {
+    font-size: 16px;
+  }
+  .commentManage {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+  }
+  .approval,
+  .delete {
+    width: 45%;
+    font-size: 19px;
+    text-align: center;
+  }
+
+  .postLink {
+    position: absolute;
+    left: 25px;
+    bottom: -30px;
+    padding: 6px 10px;
+  }
+  .commentText {
+    margin-right: 10px;
+    font-size: 18px;
+    text-align: right;
+    width: 100%;
+  }
+  .fetchErr {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: center;
+  }
+  .lastCheck {
+    width: 350px;
+    height: 150px;
+    font-size: 22px;
+    gap: 35px;
+  }
+  .lastCheck button {
+    font-size: 18px;
+    width: 120px;
+    padding: 5px;
+  }
+}
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+  .comments {
+    padding: 35px 15px;
+    width: 90%;
+  }
+  .comment {
+    width: 95%;
+    font-size: 17px;
+  }
+  .commentRow {
+  }
+  .commentRow:nth-child(1) {
+    flex: 1;
+  }
+  .commentRow:nth-child(2) {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .autor {
+  }
+  .date {
+    font-size: 16px;
+  }
+  .commentManage {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+  }
+  .approval,
+  .delete {
+    width: 45%;
+    font-size: 19px;
+    text-align: center;
+    padding: 10px 20px;
+  }
+
+  .postLink {
+    position: absolute;
+    left: 25px;
+    bottom: -31px;
+    padding: 6px 10px;
+  }
+  .commentText {
+    margin-right: 10px;
+    font-size: 18px;
+    text-align: right;
+    width: 100%;
+  }
+  .fetchErr {
+    margin-top: 20px;
+    font-size: 23px;
+    text-align: center;
+  }
+  .lastCheck {
+    width: 350px;
+    height: 150px;
+    font-size: 22px;
+    gap: 35px;
+  }
+  .lastCheck button {
+    font-size: 18px;
+    width: 120px;
+    padding: 5px;
+  }
+}
+
+@media only screen and (min-width: 751px) and (max-width: 1000px) {
+  .comments {
+    padding: 35px 20px;
+    width: 85%;
+  }
+  .comment {
+    width: 90%;
+    font-size: 18px;
+  }
+  .commentRow {
+  }
+  .commentRow:nth-child(1) {
+    flex: 1;
+  }
+  .commentRow:nth-child(2) {
+    flex: 3;
+  }
+  .autor {
+  }
+  .date {
+    font-size: 16px;
+  }
+  .commentManage {
+  }
+
+  .postLink {
+    position: absolute;
+    left: 25px;
+    bottom: -32px;
+    padding: 6px 10px;
+  }
+  .commentText {
+    margin-right: 10px;
+    font-size: 20px;
+  }
+  .fetchErr {
+    margin-top: 20px;
+    font-size: 23px;
+  }
+  .lastCheck {
+    width: 350px;
+    height: 150px;
+    font-size: 22px;
+    gap: 35px;
+  }
+  .lastCheck button {
+    font-size: 18px;
+    width: 120px;
+    padding: 5px;
+  }
+}

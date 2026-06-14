@@ -123,10 +123,116 @@ table {
   border-spacing: 0;
 }
 body {
-  background: url("./assest/images/stacked-waves-haikei.svg");
-  background-size: cover;
-  display: flex;
-  flex-direction: column;
+  /* background: url("./assest/images/wallP.svg");*/
   min-height: 100vh;
-  justify-content: space-between;
+}
+
+@font-face {
+  font-family: ghasem;
+  src: url("./assest/fonts/AGhasem/AGhasem.ttf");
+}
+@font-face {
+  font-family: casabelanca;
+  src: url("./assest/fonts/Far_Casablanca/Far_Casablanca.ttf");
+}
+@font-face {
+  font-family: khodkar;
+  src: url("./assest/fonts/Far_khodkar/Far_khodkar.ttf");
+}
+@font-face {
+  font-family: negar;
+  src: url("./assest/fonts/Negaar/Negaar\ Regular.ttf");
+}
+
+@font-face {
+  font-family: rezvan;
+  src: url("./assest/fonts/Rezvan/Rezvan.ttf");
+}
+@font-face {
+  font-family: google;
+  src: url("./assest/fonts/Google/A\ Google.ttf");
+}
+@font-face {
+  font-family: salamat;
+  src: url("./assest/fonts/Salamat/Salamat.ttf");
+}
+
+@font-face {
+  font-family: yekan;
+  src: url("./assest/fonts/Yekan.ttf");
+}
+@font-face {
+  font-family: hemmat;
+  src: url("./assest/fonts/A\ Hemmat.ttf");
+}
+@font-face {
+  font-family: amine;
+  src: url("./assest/fonts/amine.ttf");
+}
+@font-face {
+  font-family: mj-jordan;
+  src: url("./assest/fonts/Mj_Jordan_[www.Patoghu.com].ttf");
+}
+@font-face {
+  font-family: vazir;
+  src: url("./assest/fonts/Vazir-Light.ttf");
+}
+@font-face {
+  font-family: vazirmatn;
+  src: url("./assest/fonts/vazirmatn/Vazirmatn-VariableFont_wght.ttf");
+}
+@font-face {
+  font-family: yekanB;
+  src: url("./assest/fonts/YekanBakh-Regular.ttf");
+}
+
+@font-face {
+  font-family: venda;
+  src: url("./assest/fonts/Vanda\ Regular.ttf");
+}
+
+@font-face {
+  font-family: ravi;
+  src: url("./assest/fonts/Ravi-Regular.ttf");
+}
+@font-face {
+  font-family: alef;
+  src: url("./assest/fonts/Abi\ Light.ttf");
+}
+@font-face {
+  font-family: nimkat;
+  src: url("./assest/fonts/Nimkat.ttf");
+}
+
+@font-face {
+  font-family: farang;
+  src: url("./assest/fonts/Farang.ttf");
+}
+@font-face {
+  font-family: number;
+  src: url("./assest/fonts/Noora\ Fa-Num\ 03\ Regular.ttf");
+}
+@font-face {
+  font-family: number2;
+  src: url("./assest/nfonts/TTF/Kalameh\(FaNum\)-Regular.ttf");
+}
+@font-face {
+  font-family: taj;
+  src: url("./assest/fonts/Tajrid/TTF/Tajrid-Light.ttf");
+}
+@font-face {
+  font-family: title;
+  src: url("./assest/fonts/Mj/Mj_Casablanca\ Light_[www.Patoghu.com].ttf");
+}
+@font-face {
+  font-family: new;
+  src: url("./assest/fonts/Mj/Mj_Casablanca\ Light_[www.Patoghu.com].ttf");
+}
+@font-face {
+  font-family: basset;
+  src: url("./assest/fonts/Mj/Mj_Baseet_[www.Patoghu.com].ttf");
+}
+@font-face {
+  font-family: moharam;
+  src: url("./assest/fonts/Mj/Mj_Dinar\ One\ Medium_[www.Patoghu.com].ttf");
 }

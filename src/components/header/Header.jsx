@@ -1,76 +1,471 @@
-import React from "react";
-import style from "./header.module.css";
-import book from "../../assest/images/book1.jpg";
-import SearchBar from "../searchBar/SearchBar";
+import React, { useEffect, useState } from "react";
+import styles from "./header.module.css";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { items } from "../../redux/features/shoppingSlice";
+import SearchResult from "../searchResult/SearchResult";
+import { isLoggedIn, logout } from "../../redux/features/userProfileSlice";
+import { useDispatch } from "../../../node_modules/react-redux/es/exports";
+export default function Header() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [angel, setAngel] = useState(0);
+  const [item, setItem] = useState(null);
+  const initialState = `${angel}deg`;
+  const [scrollDirection, setScrollDirection] = React.useState(null);
+  const state = useSelector(items);
+  const [itemsOnList, setItems] = useState(state.length);
+  const loggedIn = useSelector(isLoggedIn);
+  const [lastCheck, setLastCheck] = useState(false);
+  useEffect(() => {
+    setItems(state.length);
+  }, [state]);
+  React.useEffect(() => {
+    let lastScrollY = window.scrollY;
 
-export default function Header(props) {
+    const updateScrollDirection = () => {
+      const scrollY = window.scrollY;
+      const direction = scrollY > lastScrollY ? "down" : "up";
+      if (
+        direction !== scrollDirection &&
+        (scrollY - lastScrollY > 5 || scrollY - lastScrollY < -5)
+      ) {
+        setScrollDirection(direction);
+      }
+      lastScrollY = scrollY > 0 ? scrollY : 0;
+    };
+    window.addEventListener("scroll", updateScrollDirection); // add event listener
+    return () => {
+      window.removeEventListener("scroll", updateScrollDirection); // clean up
+    };
+  }, [scrollDirection]);
+
+  useEffect(() => {
+    window.document.documentElement.style.setProperty("--r", initialState);
+    x();
+  }, [angel]);
+  const x = () => {
+    let num = angel / 360;
+    let decimal = Number((num - Math.floor(num)).toFixed(1)) * 10;
+    setItem(decimal);
+  };
   return (
     <>
-      <div className={style.header}>
-        <div className={style.topWave}>
-          <svg
-            className={style.svg}
-            width="100%"
-            height="auto"
-            viewBox="0 0 1440 322"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              opacity="0.9"
-              d="M1440 322L1430.02 298.148C1419.97 274.296 1399.62 226.593 1379.83 184.852C1359.96 143.111 1340.25 107.333 1319.66 101.37C1300.03 95.4074 1280.08 119.259 1260.29 149.074C1240.02 178.889 1219.91 214.667 1200.12 244.481C1180.01 274.296 1159.74 298.148 1139.95 310.074C1120 322 1100.37 322 1079.78 298.148C1059.99 274.296 1040.2 226.593 1019.61 184.852C999.98 143.111 980.03 107.333 960.238 137.148C939.97 166.963 919.861 262.37 900.069 262.37C879.96 262.37 859.693 166.963 839.901 125.222C819.951 83.4815 800.317 95.4074 779.733 107.333C760.02 119.259 740.148 131.185 720.356 119.259C700.01 107.333 679.98 71.5556 660.188 89.4444C640 107.333 619.812 178.889 600.02 178.889C579.99 178.889 559.644 107.333 539.852 89.4444C519.98 71.5556 500.267 107.333 479.683 155.037C459.97 202.741 440.099 262.37 420.307 280.259C399.96 298.148 379.931 274.296 360.139 244.481C339.951 214.667 319.763 178.889 299.97 184.852C279.941 190.815 259.594 238.519 239.802 256.407C219.931 274.296 200.218 262.37 179.634 268.333C160 274.296 140.05 298.148 120.257 292.185C99.9902 286.222 79.8813 250.444 60.0891 220.63C39.9803 190.815 19.7131 166.963 10.2128 155.037L4.13969e-05 143.111V5.24521e-06H9.97528C19.9505 5.24521e-06 40.2969 5.24521e-06 60.0891 5.24521e-06C79.9605 5.24521e-06 99.6735 5.24521e-06 120.257 5.24521e-06C139.97 5.24521e-06 159.842 5.24521e-06 179.634 5.24521e-06C199.98 5.24521e-06 220.01 5.24521e-06 239.802 5.24521e-06C259.99 5.24521e-06 280.178 5.24521e-06 299.97 5.24521e-06C320 5.24521e-06 340.346 5.24521e-06 360.139 5.24521e-06C380.01 5.24521e-06 399.723 5.24521e-06 420.307 5.24521e-06C439.941 5.24521e-06 459.891 5.24521e-06 479.683 5.24521e-06C499.951 5.24521e-06 520.059 5.24521e-06 539.852 5.24521e-06C559.96 5.24521e-06 580.228 5.24521e-06 600.02 5.24521e-06C619.97 5.24521e-06 639.604 5.24521e-06 660.188 5.24521e-06C679.98 5.24521e-06 699.772 5.24521e-06 720.356 5.24521e-06C739.99 5.24521e-06 759.941 5.24521e-06 779.733 5.24521e-06C800 5.24521e-06 820.109 5.24521e-06 839.901 5.24521e-06C860.01 5.24521e-06 880.277 5.24521e-06 900.069 5.24521e-06C920.02 5.24521e-06 939.654 5.24521e-06 960.238 5.24521e-06C979.951 5.24521e-06 999.822 5.24521e-06 1019.61 5.24521e-06C1039.96 5.24521e-06 1059.99 5.24521e-06 1079.78 5.24521e-06C1099.97 5.24521e-06 1120.16 5.24521e-06 1139.95 5.24521e-06C1159.98 5.24521e-06 1180.33 5.24521e-06 1200.12 5.24521e-06C1219.99 5.24521e-06 1239.7 5.24521e-06 1260.29 5.24521e-06C1280 5.24521e-06 1299.87 5.24521e-06 1319.66 5.24521e-06C1340.01 5.24521e-06 1360.04 5.24521e-06 1379.83 5.24521e-06C1400.02 5.24521e-06 1420.21 5.24521e-06 1429.71 5.24521e-06H1440V322Z"
-              fill="url(#paint0_linear_131_583)"
-            />
-            <path
-              d="M1440 161L1430.02 144.9C1419.97 128.8 1399.62 96.6 1379.83 75.1333C1359.96 53.6667 1340.25 42.9333 1319.66 75.1333C1300.03 107.333 1280.08 182.467 1260.29 225.4C1240.02 268.333 1219.91 279.067 1200.12 279.067C1180.01 279.067 1159.74 268.333 1139.95 236.133C1120 203.933 1100.37 150.267 1079.78 161C1059.99 171.733 1040.2 246.867 1019.61 273.7C999.98 300.533 980.03 279.067 960.238 268.333C939.97 257.6 919.861 257.6 900.069 262.967C879.96 268.333 859.693 279.067 839.901 289.8C819.951 300.533 800.317 311.267 779.733 316.633C760.02 322 740.148 322 720.356 284.433C700.01 246.867 679.98 171.733 660.188 144.9C640 118.067 619.812 139.533 600.02 150.267C579.99 161 559.644 161 539.852 161C519.98 161 500.267 161 479.683 182.467C459.97 203.933 440.099 246.867 420.307 236.133C399.96 225.4 379.931 161 360.139 134.167C339.951 107.333 319.763 118.067 299.97 150.267C279.941 182.467 259.594 236.133 239.802 252.233C219.931 268.333 200.218 246.867 179.634 203.933C160 161 140.05 96.6 120.257 101.967C99.9901 107.333 79.8813 182.467 60.0891 230.767C39.9803 279.067 19.713 300.533 10.2128 311.267L0 322V0H9.97534C19.9506 0 40.2969 0 60.0891 0C79.9605 0 99.6735 0 120.257 0C139.97 0 159.842 0 179.634 0C199.98 0 220.01 0 239.802 0C259.99 0 280.178 0 299.97 0C320 0 340.346 0 360.139 0C380.01 0 399.723 0 420.307 0C439.941 0 459.891 0 479.683 0C499.951 0 520.059 0 539.852 0C559.96 0 580.228 0 600.02 0C619.97 0 639.604 0 660.188 0C679.98 0 699.772 0 720.356 0C739.99 0 759.941 0 779.733 0C800 0 820.109 0 839.901 0C860.01 0 880.277 0 900.069 0C920.02 0 939.654 0 960.238 0C979.951 0 999.822 0 1019.61 0C1039.96 0 1059.99 0 1079.78 0C1099.97 0 1120.16 0 1139.95 0C1159.98 0 1180.33 0 1200.12 0C1219.99 0 1239.7 0 1260.29 0C1280 0 1299.87 0 1319.66 0C1340.01 0 1360.04 0 1379.83 0C1400.02 0 1420.21 0 1429.71 0H1440V161Z"
-              fill="url(#paint1_linear_131_583)"
-              fill-opacity="0.5"
-            />
-            <defs>
-              <linearGradient
-                id="paint0_linear_131_583"
-                x1="1440"
-                y1="0"
-                x2="1440"
-                y2="322"
-                gradientUnits="userSpaceOnUse"
+      <div
+        className={
+          scrollDirection === "up"
+            ? `${styles.header} ${styles.appear}`
+            : scrollDirection === "down"
+              ? `${styles.header} ${styles.disappear}`
+              : `${styles.header}`
+        }
+      >
+        <div
+          style={lastCheck ? { display: "flex" } : {}}
+           className={
+          scrollDirection === "up"
+            ? `${styles.lastCheckWrapper} ${styles.lastCheckDesappear}`
+            : scrollDirection === "down"
+              ? `${styles.lastCheckWrapper} ${styles.lastCheckAppear}`
+              : `${styles.lastCheckWrapper}`
+        }
+        >
+          <div className={styles.lastCheck}>
+از حساب خود خارج شوید ؟            <div className={styles.buttons}>
+              <button
+                onClick={async () => {
+                  dispatch(logout());
+                  setLastCheck(false);
+                }}
               >
-                <stop stop-color="#FAFF00" />
-                <stop offset="0.479167" stop-color="#FFB000" />
-              </linearGradient>
-              <linearGradient
-                id="paint1_linear_131_583"
-                x1="1440"
-                y1="0"
-                x2="1440"
-                y2="322"
-                gradientUnits="userSpaceOnUse"
+                بله
+              </button>
+              <button
+                onClick={() => {
+                  setLastCheck(false);
+                }}
               >
-                <stop stop-color="#FF3E00" />
-                <stop offset="1" stop-color="#FFB30B" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <div className={style.underWave}>
-          <div
-            style={!props.logo ? { display: "none" } : {}}
-            className={style.logo}
-          >
-            <img src={book} alt="" />
-            <div className={style.logoText}>
-              <p>welcome to</p>
-              <p>blackboard weblog</p>
+                بازگشت
+              </button>
             </div>
           </div>
+        </div>
+        <div className={styles.toolbar}>
           <div
-            style={!props.searchBar ? { display: "none" } : {}}
-            className={style.searchBar}
+            id={styles.i1}
+            className={
+              item !== 3
+                ? styles.toolbarItem
+                : `${styles.toolbarItem} ${styles.active}`
+            }
           >
-            <SearchBar keyword={props.keyword} />
+            <i
+              onClick={() => {
+                navigate("/profile/details");
+              }}
+              className={`fa-solid fa-user`}
+            ></i>
           </div>
+          <div
+            id={styles.i2}
+            className={
+              item !== 1
+                ? styles.toolbarItem
+                : `${styles.toolbarItem} ${styles.active}`
+            }
+          >
+            <i
+              onClick={() => {
+                loggedIn ? setLastCheck(true) : navigate("/register");
+              }}
+              className={
+                loggedIn
+                  ? "fa-solid fa-arrow-right-from-bracket"
+                  : ` fa-solid fa-right-to-bracket `
+              }
+            ></i>
+          </div>
+          <div
+            id={styles.i3}
+            className={
+              item !== 0
+                ? styles.toolbarItem
+                : `${styles.toolbarItem} ${styles.active}`
+            }
+          >
+            <i
+              onClick={() => {
+                navigate("/");
+              }}
+              className={` fa-solid fa-house`}
+            ></i>
+          </div>
+          <div
+            id={styles.i4}
+            className={
+              item !== 9
+                ? styles.toolbarItem
+                : `${styles.toolbarItem} ${styles.active}`
+            }
+          >
+            <i className={`fa-regular fa-rectangle-list`}></i>
+          </div>
+          <div
+            id={styles.i5}
+            className={
+              item !== 8
+                ? styles.toolbarItem
+                : `${styles.toolbarItem} ${styles.active}`
+            }
+          >
+            <i
+              onClick={() => {
+                navigate("/saved");
+              }}
+              className={`fa-solid fa-bookmark`}
+            ></i>
+          </div>
+          <div
+            id={styles.i6}
+            className={
+              item !== 6
+                ? styles.toolbarItem
+                : `${styles.toolbarItem} ${styles.active}`
+            }
+          >
+            <i
+              onClick={() => {
+                navigate("/profile/orders");
+              }}
+              className={`fa-solid fa-truck-ramp-box`}
+            ></i>{" "}
+          </div>
+          <div
+            id={styles.i7}
+            className={
+              item !== 5
+                ? styles.toolbarItem
+                : `${styles.toolbarItem} ${styles.active}`
+            }
+          >
+            <i className={`fa-solid fa-award`}></i>
+          </div>
+          <div
+            onClick={() => {}}
+            id={styles.i8}
+            className={
+              item !== 4
+                ? styles.toolbarItem
+                : `${styles.toolbarItem} ${styles.active}`
+            }
+          >
+            <i className={`fa-solid fa-headset`}></i>
+          </div>
+
+          <div className={styles.centerCircle}>
+            <p className={styles.title}>
+              {item === 3
+                ? "پروفایل"
+                : item === 1 && !loggedIn
+                  ? "ورود"
+                  : item === 1 && loggedIn
+                    ? "خروج ار حساب"
+                    : item === 0
+                      ? "خانه"
+                      : item === 4
+                        ? "پشتیبانی"
+                        : item === 5
+                          ? "گارانتی"
+                          : item === 6
+                            ? "پیگیری"
+                            : item === 8
+                              ? "مورد علاقه"
+                              : item === 9
+                                ? "لیست محصولات"
+                                : ""}
+            </p>
+          </div>
+        </div>
+
+        <div className={styles.topbar}>
+          <button
+            className={styles.nextB}
+            onClick={() => {
+              setAngel(angel + 45);
+            }}
+          >
+            <i className={`fa-solid fa-chevron-up`}></i>
+          </button>
+          <button
+            className={styles.backB}
+            onClick={() => {
+              setAngel(angel - 45);
+            }}
+          >
+            <i className={`fa-solid fa-chevron-up`}></i>
+          </button>
+        </div>
+        <div
+          onClick={() => {
+            navigate("/shoppingList");
+          }}
+          className={`${styles.topbarItem}`}
+        >
+          <p>سبد خرید</p>
+          <i
+            // style={}
+            className={`fa-solid fa-basket-shopping`}
+          ></i>
+          <div
+            //style={}
+            className={styles.itemsCount}
+          >
+            {itemsOnList}
+          </div>
+        </div>
+        <div className={styles.searchbar}>
+          <SearchResult />
         </div>
       </div>
     </>
   );
 }
+//
+/*
+<div className={styles.image}>
+          <div className={styles.infoBox}>
+            <div className={styles.info}>
+              <p>پشتیبانی ۲۴ ساعته</p>
+              <img src={sup} alt="" />
+            </div>
+            <div className={styles.info}>
+              <p>
+                ۷ روز ضمانت <br /> بازگشت کالا
+              </p>
+              <img src={refund} alt="" />
+            </div>
+            <div className={styles.info}>
+              <p>
+                ارسال در کوتاهترین <br />
+                زمان ممکن
+              </p>
+              <img src={del} alt="" />
+            </div>
+            <div className={styles.info}>
+              <p>پرداخت اقساطی</p>
+              <img src={pay} alt="" />
+            </div>
+          </div>
+          <div className={styles.line}></div>
+        </div>*/
+/*        <div
+          id={styles.i3}
+          className={
+            item !== 0
+              ? styles.toolbarItem
+              : `${styles.toolbarItem} ${styles.active}`
+          }
+        >
+          <i
+            className={item !== 0 ? styles.toolbarItem : ` fa-solid fa-house`}
+          ></i>
+        </div>*/
+/*import React, { useEffect, useState } from "react";
+import styles from "./toolbar.module.css";
+import homeIcon from "../../assest/images/icons8-home-48.png";
+import uesrIcon from "../../assest/images/icons8-user-48.png";
+import loginIcon from "../../assest/images/icons8-login-48(1).png";
+import shCIcon from "../../assest/images/icons8-shopping-bag-48.png";
+import supportIcon from "../../assest/images/icons8-online-support-48.png";
+import insuranceIcon from "../../assest/images/icons8-warranty-48.png";
+import trackIcon from "../../assest/images/icons8-order-48.png";
+import bookmarkIcon from "../../assest/images/icons8-bookmark-48.png";
+import next from "../../assest/images/next-button.png";
+import back from "../../assest/images/back-button.png";
+import { useRef } from "react";
+
+export default function toolbar() {
+  const [angel, setAngel] = useState(0);
+  const [item, setItem] = useState(null);
+  const initialState = `${angel}deg`;
+
+  useEffect(() => {
+    window.document.documentElement.style.setProperty("--r", initialState);
+    x();
+  }, [angel]);
+  useEffect(() => {
+    console.log(item);
+  }, [item]);
+  const x = () => {
+    let num = angel / 360;
+    let decimal = Number((num - Math.floor(num)).toFixed(1)) * 10;
+    setItem(decimal);
+  };
+  return (
+    <>
+      <div className={styles.toolbar}>
+        <img
+          id={styles.i1}
+          className={
+            item !== 3
+              ? styles.toolbarItem
+              : `${styles.toolbarItem} ${styles.active}`
+          }
+          src={uesrIcon}
+          alt="userIcon"
+        />
+
+        <img
+          id={styles.i2}
+          className={
+            item !== 1
+              ? styles.toolbarItem
+              : `${styles.toolbarItem} ${styles.active}`
+          }
+          src={loginIcon}
+          alt="loginIcon"
+        />
+
+        <img
+          id={styles.i3}
+          className={
+            item !== 0
+              ? styles.toolbarItem
+              : `${styles.toolbarItem} ${styles.active}`
+          }
+          src={homeIcon}
+          alt="homeIcon"
+        />
+
+        <img
+          id={styles.i4}
+          className={
+            item !== 9
+              ? styles.toolbarItem
+              : `${styles.toolbarItem} ${styles.active}`
+          }
+          src={shCIcon}
+          alt="shCIcon"
+        />
+
+        <img
+          id={styles.i5}
+          className={
+            item !== 8
+              ? styles.toolbarItem
+              : `${styles.toolbarItem} ${styles.active}`
+          }
+          src={supportIcon}
+          alt="supportIcon"
+        />
+        <img
+          id={styles.i6}
+          className={
+            item !== 6
+              ? styles.toolbarItem
+              : `${styles.toolbarItem} ${styles.active}`
+          }
+          src={insuranceIcon}
+          alt="insuranceIcon"
+        />
+
+        <img
+          id={styles.i7}
+          className={
+            item !== 5
+              ? styles.toolbarItem
+              : `${styles.toolbarItem} ${styles.active}`
+          }
+          src={trackIcon}
+          alt="trackIcon"
+        />
+
+        <img
+          id={styles.i8}
+          className={
+            item !== 4
+              ? styles.toolbarItem
+              : `${styles.toolbarItem} ${styles.active}`
+          }
+          src={bookmarkIcon}
+          alt="bookmarkIcon"
+        />
+
+        <div className={styles.centerCircle}></div>
+      </div>
+      <button
+        className={styles.nextB}
+        onClick={() => {
+          setAngel(angel - 45);
+        }}
+      >
+        <img src={next} alt="" />
+      </button>
+      <button
+        className={styles.backB}
+        onClick={() => {
+          setAngel(angel + 45);
+        }}
+      >
+        <img src={back} alt="" />
+      </button>
+      <p className={styles.title}>
+        {item === 0
+          ? "خانه"
+          : item === 1
+          ? "ورود"
+          : item === 3
+          ? "پروفایل"
+          : item === 4
+          ? "مورد علاقه"
+          : item === 5
+          ? "پیگیری"
+          : item === 6
+          ? "گارانتی"
+          : item === 8
+          ? "پشتیبانی"
+          : item === 9
+          ? "سبد خرید"
+          : ""}
+      </p>
+    </>*/

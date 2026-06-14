@@ -1,0 +1,189 @@
+.bS {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: url("../../assest/images/4284.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.topbar {
+  width: 100%;
+  height: 62px;
+  background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+  font-family: amine;
+  color: aliceblue;
+  margin-bottom: 30px;
+  box-shadow: 0 0 10px white;
+  box-sizing: border-box;
+  border-bottom: 2px solid white;
+  border-top: 2px solid white;
+  gap: 15px;
+  z-index: 2;
+}
+.offers {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.offer {
+  width: 23%;
+  min-height: 450px;
+  background: url("../../assest/images/OR7W9B0.jpg");
+  background-size: cover;
+  background-position: center;
+  backdrop-filter: blur(10px);
+  border-radius: 55px;
+  box-sizing: border-box;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 15px;
+}
+.offerImage {
+  width: 100%;
+  height: 300px;
+  object-fit: fill;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: 0.3s;
+  border-radius: 55px;
+  overflow: hidden;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding-bottom: 15px;
+  z-index: 0;
+}
+.offerImage::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1),
+    rgba(0, 0, 0, 0.5),
+    rgba(0, 0, 0, 0)
+  );
+  z-index: -1;
+}
+
+.title {
+  width: 100%;
+  font-size: 22px;
+  color: wheat;
+  line-height: 30px;
+  font-family: taj;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  padding: 0 25px 5px 25px;
+}
+.title:hover {
+  color: rgb(255, 255, 255);
+}
+.addToShop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  padding: 5px;
+  width: 90%;
+  height: 40px;
+  border-radius: 35px;
+  background-color: wheat;
+  transition: 0.3s;
+  color: #000000;
+  cursor: pointer;
+  font-size: 23px;
+  font-family: negar;
+}
+.addToShop:hover {
+  background-color: rgb(255, 194, 81);
+  color: #000000;
+}
+.info {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding-left: 25px;
+  padding-right: 35px;
+  padding-bottom: 15px;
+  gap: 6px;
+  font-family: salamat;
+  font-size: 30px;
+  position: relative;
+}
+.price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  direction: rtl;
+}
+.offerPrice {
+  font-size: 34px;
+  color: aliceblue;
+}
+.toman {
+  font-size: 12px;
+  font-family: google;
+  color: wheat;
+  text-align: start;
+}
+
+.save i {
+  font-size: 23px;
+  color: wheat;
+  transition: 0.3s;
+}
+.save i:hover {
+  color: rgb(255, 210, 127);
+}
+.save i:active {
+  color: #a4133c;
+}
+.realPrice {
+  font-size: 34px;
+  color: aliceblue;
+}
+.colsPreview {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: -5px;
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  z-index: 2;
+}
+.singleCol {
+  min-width: 27px;
+  min-height: 27px;
+  border-radius: 50%;
+  margin-top: -8px;
+  box-sizing: border-box;
+  box-shadow: 0 0 5px wheat;
+  transition: 0.3s;
+}
+.singleCol:hover {
+  transform: scale(1.2);
+}

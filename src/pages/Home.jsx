@@ -1,16 +1,23 @@
-import React from "react";
-import Header from "../components/header/Header";
-import Navbar from "../components/navbar/Navbar";
-import Filter from "../components/fillter/Filter";
-import Categories from "../components/categoreis/Categories";
+import React, { useEffect, useRef } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
+import Categories from "../components/sidebar/Categories";
+import BestSeller from "../components/best seller/BestSeller";
 import Footer from "../components/footer/Footer";
+import { getPosts, selectItemsStatus } from "../redux/features/allItemsSlice";
+
 export default function Homepage() {
+  const dispatch = useDispatch();
+  const status = useSelector(selectItemsStatus);
+  useEffect(() => {
+    if (status === "succeeded") return; 
+    dispatch(getPosts());
+  }, [dispatch, status]);
+
   return (
     <>
-      <Navbar login={true} />
-      <Header logo={true} searchBar={true} keyword="story" />
-      <Filter />
       <Categories />
+      <BestSeller />
       <Footer />
     </>
   );

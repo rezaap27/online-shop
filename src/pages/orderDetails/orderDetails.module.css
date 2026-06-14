@@ -1,0 +1,260 @@
+.orderDetails {
+  padding-top: 150px;
+  padding-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.allDetails {
+  display: flex;
+  width: 85%;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.orderItem {
+  width: 98%;
+  display: flex;
+  direction: rtl;
+  align-items: center;
+  justify-content: space-between;
+  font-family: yekan;
+  word-spacing: 0.05em;
+  font-size: 22px;
+  padding: 8px 5px;
+  border-bottom: 1px solid gray;
+  color: rgb(20, 20, 20);
+}
+.details {
+  width: 100%;
+  background-color: bisque;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.otherDetails {
+  width: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  font-family: rezvan;
+  font-size: 23px;
+  padding: 10px;
+  border-radius: 5px;
+}
+.otherDetailsTitle {
+  width: 40%;
+  direction: rtl;
+}
+.otherDetailsData {
+  width: 60%;
+  direction: ltr;
+}
+.itemTitle {
+  width: 60%;
+}
+.itemColor {
+  width: 5%;
+  height: 30px;
+  direction: ltr;
+  text-align: center;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.itemCount {
+  width: 5%;
+  direction: ltr;
+  text-align: center;
+}
+.itemPrice {
+  direction: ltr;
+  width: 15%;
+  text-align: center;
+}
+.orderTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  direction: rtl;
+  font-family: title;
+  font-size: 23px;
+  background-color: rgb(5, 48, 75);
+  padding: 5px;
+  border-radius: 5px;
+  color: aliceblue;
+}
+.orderTitle p {
+  text-align: center;
+}
+.items {
+  width: 100%;
+  padding: 25px;
+  padding-bottom: 35px;
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  background-color: bisque;
+  box-shadow: 3px 3px 8px rgb(165, 164, 164);
+}
+.otherDetails:nth-child(odd) {
+}
+.otherDetails:nth-child(even) {
+  background-color: rgb(255, 255, 255);
+}
+.updateOrderStateForm {
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+  gap: 85px;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border: 2px solid wheat;
+  background-color: bisque;
+  border-radius: 15px;
+  width: 50%;
+  padding: 25px 5px;
+}
+.updateOrderStateForm select,
+.updateOrderStateForm input {
+  height: 40px;
+  font-size: 22px;
+  width: 100%;
+  font-family: yekan;
+  padding: 0;
+}
+.updateOrderStateForm button {
+  height: 40px;
+  width: 300px;
+  font-size: 25px;
+  font-family: yekan;
+  background-color: rgb(231, 137, 70);
+  color: aliceblue;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.updateOrderStateForm label {
+  align-items: center;
+  font-family: title;
+  display: flex;
+  font-size: 23px;
+  width: 90%;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.title{
+  font-size: 20px;
+}
+.title:nth-child(4){
+  flex:1.7;
+}
+  .title:nth-child(2) , .title:nth-child(3){
+  flex:1;
+}
+.title:nth-child(1){
+  flex:6;
+}
+@media only screen and (max-width: 500px) {
+.itemTitle , .itemColor ,.itemCount ,.itemPrice  {
+  font-size: 17px;
+}
+.itemTitle {
+  width: 40%;
+}
+.itemPrice {
+  width: 30%;
+}
+.itemColor {
+  width: 5%;
+  height: 15px;
+}
+.itemCount{
+  width: 8%;
+}
+.orderDetails{
+  line-height: 28px;
+}
+.otherDetailsData ,.otherDetailsTitle {
+  font-size: 20px;
+}
+.orderItem{
+  display: flex;
+  flex-wrap: wrap;
+}
+.items{
+  padding: 15px;
+}
+.details{
+  padding: 10px;
+}
+.otherDetails {
+  width: 95%;
+}
+.orderTitle{
+  justify-content: space-around;
+  font-size: 18px;
+}
+.title:nth-child(4){
+  flex:2;
+}
+  .title:nth-child(2) , .title:nth-child(3){
+  flex:1;
+}
+.title:nth-child(1){
+  flex:3;
+}
+}
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+.itemTitle , .itemColor ,.itemCount ,.itemPrice  {
+  font-size: 18px;
+}
+.orderDetails{
+  line-height: 28px;
+}
+.otherDetailsData ,.otherDetailsTitle {
+  font-size: 22px;
+}
+.title{
+  font-size: 20px;
+}
+.title:nth-child(4){
+  flex:1.8;
+}
+  .title:nth-child(2) , .title:nth-child(3){
+  flex:1;
+}
+.title:nth-child(1){
+  flex:3.5;
+}
+
+.itemTitle {
+  width: 55%;
+}
+.itemPrice {
+  width: 25%;
+}
+.itemColor {
+  width: 5%;
+  height: 25px;
+}
+.itemCount{
+  width: 5%;
+}
+}

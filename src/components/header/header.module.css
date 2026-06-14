@@ -1,56 +1,753 @@
-.svg {
+:root {
+  --r: 0deg;
+  --toolbarSize: 350px;
+  --topC: #ffffff;
+}
+.header {
   width: 100%;
-  height: auto;
+  box-sizing: border-box;
+  position: relative;
+  transition: 0.5s;
+  position: fixed;
+  z-index: 19;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+}
+.disappear {
+  transform: translateY(-150px);
+}
+.appear {
+}
+.toolbar {
+  left: calc(50% - calc(var(--toolbarSize) / 2));
+  top: calc(calc(var(--toolbarSize) / 1.5) * -1);
+  width: var(--toolbarSize);
+  height: var(--toolbarSize);
+  background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+  background-size: cover;
+  border-radius: 50%;
+  border: 3px solid #fefefe;
+  box-sizing: border-box;
+  position: fixed;
+  transform: rotate(var(--r));
+  transition: 0.5s ease-in-out;
+  box-shadow: 0 0 15px #ffffff inset;
+  z-index: 10;
 }
 
-.header {
-  display: flex;
-  flex-direction: column;
-}
-.underWave {
-  width: 100%;
+.toolbarItem {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  top: calc(50% - 25px);
+  left: calc(50% - 25px);
+  transition: 0.5s ease-in-out;
+  box-sizing: border-box;
+  border-radius: 50%;
+  opacity: 0.4;
+  border: 1px solid transparent;
+  color: gray;
+  cursor: pointer;
 }
-.logo {
+.toolbarItem i {
+  transition: 0.5s ease-in-out;
+  font-size: 28px;
+}
+.active {
+  opacity: 1;
+  filter: drop-shadow(0 0 15px #ffffff);
+  opacity: 1;
+  box-shadow: 0 0 15px #ffffff inset;
+}
+.active i {
+  color: #ffffff;
+}
+.active:hover > i {
+  color: #800f2f;
+}
+.active:hover {
+  background-color: #ffb3c1;
+  box-shadow:
+    0 0 15px #c9184a inset,
+    0 0 5px #ffb3c1;
+  border: 1px solid #ff758f;
+  filter: drop-shadow(0 0 3px #ffb3c1);
+}
+
+#i1 {
+  transform: translate(142px) rotate(calc(var(--r) * -1));
+}
+#i2 {
+  transform: rotate(45deg) translate(142px) rotate(-45deg)
+    rotate(calc(var(--r) * -1));
+}
+#i3 {
+  transform: rotate(90deg) translate(142px) rotate(-90deg)
+    rotate(calc(var(--r) * -1));
+}
+#i4 {
+  transform: rotate(135deg) translate(142px) rotate(-135deg)
+    rotate(calc(var(--r) * -1));
+}
+#i5 {
+  transform: translate(-142px) rotate(calc(var(--r) * -1));
+}
+#i6 {
+  transform: rotate(225deg) translate(142px) rotate(-225deg)
+    rotate(calc(var(--r) * -1));
+}
+#i7 {
+  transform: rotate(270deg) translate(142px) rotate(90deg)
+    rotate(calc(var(--r) * -1));
+}
+#i8 {
+  transform: rotate(315deg) translate(142px) rotate(-315deg)
+    rotate(calc(var(--r) * -1));
+}
+
+.backB,
+.nextB {
+  position: absolute;
+  top: 0px;
+  border: none;
+  width: 60px;
+  height: 35px;
+  font-size: 25px;
   display: flex;
   align-items: center;
-  width: 55%;
-  justify-content: space-around;
-  font-family: mont;
+  justify-content: center;
+  background-color: transparent;
+  color: #ffffff;
+  transition: 0.3s;
+  cursor: pointer;
+  z-index: 2;
 }
-.logo img {
-  width: 55%;
+.topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 0 10px;
+  height: 60px;
+  position: fixed;
+  top: 0;
+  z-index: 9;
+  background: url("../../assest/images/hand_painted_black_watercolour_background_0407.jpg");
+  background-size: cover;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: 0 0 10px white;
+}
+.backB i,
+.nextB i {
+  transition: 0.3s;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  border: 2px solid;
+  box-shadow: 0 0 10px inset;
+}
+.nextB i {
+  border-radius: 0 0 70% 0;
+  padding-left: 30px;
+}
+.backB i {
+  border-radius: 0 0 0 70%;
+  padding-right: 30px;
+}
+.backB:hover > i,
+.nextB:hover > i {
+  color: #b0235f;
+}
+.nextB {
+  right: calc(50% - calc(var(--toolbarSize) / 1.65));
+  border-radius: 0 50% 50% 0;
+}
+.backB {
+  left: calc(50% - calc(var(--toolbarSize) / 1.65));
+}
+.nextB img,
+.backB img {
+  width: 30px;
+  height: 30px;
+}
+.title {
+  width: 200px;
+  text-align: center;
+  font-size: 23px;
+  color: #ffffff;
+  left: calc(50% - 100px);
+  font-family: title;
+  transition: 0.5s;
+  z-index: 10;
+}
+.centerCircle {
+  width: 220px;
+  height: 220px;
+  position: absolute;
+  top: calc(50% - 110px);
+  left: calc(50% - 110px);
+  border-radius: 50%;
+  transition: 0.5s ease-in-out;
+  background: url("../../assest/images/4284.jpg");
+  box-shadow: 0 0 5px #ffffff;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  transform: rotate(calc(var(--r) * -1));
+  border: 3px solid #ffffff;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 150px;
+}
+.image {
+  width: 100%;
   height: 100%;
-  -webkit-filter: drop-shadow(5px 5px 5px #222);
-  filter: drop-shadow(5px 5px 5px #222);
+  position: absolute;
+  background-image: url("../../assest/images/header.jpg");
+  background-size: cover;
+  top: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  box-sizing: border-box;
+  padding-top: 100px;
+  /* mask-image: linear-gradient(to top, rgba(0, 0, 0, 0), rgb(0, 0, 0));*/
 }
-.logoText {
+.infoBox {
+  width: 85%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 35px;
+  box-sizing: border-box;
+  padding-right: 100px;
+  padding-top: 50px;
+}
+.info {
+  width: 180px;
+  height: 130px;
+  border-radius: 25px;
+  background-color: hsla(0, 0%, 100%, 0.1);
+  backdrop-filter: blur(5px);
+  border: 1px solid #ffb3c1a7;
+  box-shadow: 0 0 15px #ffffff44;
   display: flex;
   flex-direction: column;
-  width: 60%;
-  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 20px;
+  font-family: rezvan;
+  color: var(--topC);
+  transition: 0.3s;
+}
+.info:hover p {
+  color: #ffb3c1;
+}
+.info:hover {
+  box-shadow: 0 0 15px #ffffff74;
+}
+.info p {
+  text-align: center;
+  transition: 0.3s;
+}
+.info img {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(1px 1px 3px rgb(82, 82, 82));
+}
+
+.topbarItem {
+  font-size: 23px;
+  color: var(--topC);
+  border-radius: 20px;
+  position: relative;
+  transition: 0.3s;
+  height: 40px;
+  width: 170px;
+  border: 2px solid var(--topC);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
   justify-content: center;
   gap: 15px;
-  text-align: left;
-  color: rgb(192, 0, 0);
+  font-family: negar;
+  cursor: pointer;
+  z-index: 10;
 }
-.logoText p {
-  width: 100%;
-  height: auto;
-  color: #ff7a00;
-  font-family: "Mali", cursive;
-  font-size: 4vw;
+
+.topbarItem:hover {
+  color: #b0235f;
+  border-color: #b0235f;
+}
+
+.line {
+  position: absolute;
+  width: 85%;
+  height: 35px;
+  background: linear-gradient(to top, pink, #800f2f);
+  bottom: 70px;
+  transform: skewX(-55deg);
+  box-shadow: 2px 4px 15px gray;
+  position: relative;
+}
+.itemsCount {
+  font-family: "Montserrat Alternates", sans-serif;
+  font-weight: 500;
   font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  text-shadow: 4px 4px 15px rgba(0, 0, 0, 0.6), 0 2px 2px rgba(0, 0, 0, 0.5),
-    4px 4px 45px rgba(0, 0, 0, 0.25);
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  padding: 2px;
+  border-radius: 50%;
+  color: pink;
+  transition: 0.3s;
+  position: absolute;
+  right: -38px;
+  border: 2px solid white;
 }
-.logoText p:nth-child(2) {
-  font-size: 2.5vw;
+.topbarItem:hover .itemsCount {
+  border-color: #b0235f;
+  color: white;
 }
-.searchBar {
-  width: 40%;
+.searchbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 50;
+}
+.lastCheckWrapper {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 25000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.393);
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  transition: 0.5s;
+}
+.lastCheck {
+  width: 350px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: title;
+  font-size: 22px;
+  gap: 35px;
+  background-color: rgb(255, 255, 255);
+  border-radius: 10px;
+}
+.lastCheck .buttons {
+  display: flex;
+  gap: 10px;
+}
+.lastCheck button {
+  font-family: yekan;
+  font-size: 18px;
+  width: 120px;
+  padding: 5px;
+  border: none;
+  background-color: gray;
+  color: aliceblue;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.lastCheck button:nth-child(1) {
+  background-color: rgb(184, 7, 7);
+}
+.lastCheckDesappear{
+  transform: translateY(0);
+}
+.lastCheckAppear{
+  transform: translateY(+150px);
+}
+
+@media only screen and (max-width: 500px) {
+  :root {
+    --r: 0deg;
+    --toolbarSize: 240px;
+  }
+
+  .centerCircle {
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    top: calc(50% - 80px);
+    left: calc(50% - 80px);
+  }
+  .backB,
+  .nextB {
+    width: 65px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .toolbarItem {
+    width: 36px;
+    height: 36px;
+    top: calc(50% - 18px);
+    left: calc(50% - 18px);
+  }
+  .toolbarItem i {
+    transition: 0.5s ease-in-out;
+    font-size: 20px;
+  }
+  .topbar {
+    height: 45px;
+    z-index: 3;
+  }
+  .header {
+    height: 45px;
+  }
+  .topbarItem {
+    font-size: 22px;
+    height: 50px;
+    width: fit-content;
+    gap: 0;
+    justify-content: space-around !important;
+    padding-left: 0;
+    position: absolute;
+    left: 0;
+    top: 75px;
+    border-radius: 0 25px 25px 0;
+    background-color: #000000;
+    border: 2px solid white;
+    box-shadow: 0px 0px 8px white;
+    border-left: none;
+    color: rgb(255, 255, 255);
+    padding: 2px;
+  }
+  .topbarItem:hover {
+    color: #ffffff;
+  }
+  .topbarItem:hover .itemsCount {
+    color: #ffffff;
+  }
+  .searchbar {
+    position: absolute;
+    right: 0;
+    top: 75px;
+  }
+  .topbarItem p {
+    display: none;
+  }
+  .topbarItem i {
+    display: flex;
+  }
+  #i1 {
+    transform: translate(98px) rotate(calc(var(--r) * -1));
+  }
+  #i2 {
+    transform: rotate(45deg) translate(98px) rotate(-45deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i3 {
+    transform: rotate(90deg) translate(98px) rotate(-90deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i4 {
+    transform: rotate(135deg) translate(98px) rotate(-135deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i5 {
+    transform: translate(-98px) rotate(calc(var(--r) * -1));
+  }
+  #i6 {
+    transform: rotate(225deg) translate(98px) rotate(-225deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i7 {
+    transform: rotate(270deg) translate(98px) rotate(90deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i8 {
+    transform: rotate(315deg) translate(98px) rotate(-315deg)
+      rotate(calc(var(--r) * -1));
+  }
+  .title {
+    font-size: 18px;
+    margin-top: -45px;
+  }
+  .itemsCount {
+    font-size: 18px;
+    position: initial;
+    height: 18px;
+    width: 18px;
+    background-color: #fefefe00;
+    border: none;
+    color: rgb(223, 242, 15);
+    text-shadow: 0px 0px 3px rgb(244, 161, 212);
+  }
+
+  .input {
+    width: 250px;
+  }
+  .toolbar {
+    top: calc(calc(var(--toolbarSize) / 1.5) * -1);
+    z-index: 5;
+  }
+}
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+  :root {
+    --r: 0deg;
+    --toolbarSize: 300px;
+  }
+
+  .backB,
+  .nextB {
+    width: 90px;
+    height: 30px;
+    font-size: 16px;
+  }
+  .toolbarItem {
+    width: 36px;
+    height: 36px;
+    top: calc(50% - 18px);
+    left: calc(50% - 18px);
+  }
+  .toolbarItem i {
+    transition: 0.5s ease-in-out;
+    font-size: 20px;
+  }
+  .topbar {
+    height: 45px;
+  }
+  .header {
+    height: 45px;
+  }
+  .topbarItem {
+    font-size: 18px;
+    height: 35px;
+    width: 60px;
+    justify-content: start;
+    padding-left: 10px;
+    gap: 8px;
+  }
+  .topbarItem p {
+    display: none;
+  }
+  .topbarItem i {
+    display: flex;
+  }
+  #i1 {
+    transform: translate(128px) rotate(calc(var(--r) * -1));
+  }
+  #i2 {
+    transform: rotate(45deg) translate(128px) rotate(-45deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i3 {
+    transform: rotate(90deg) translate(128px) rotate(-90deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i4 {
+    transform: rotate(135deg) translate(128px) rotate(-135deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i5 {
+    transform: translate(-128px) rotate(calc(var(--r) * -1));
+  }
+  #i6 {
+    transform: rotate(225deg) translate(128px) rotate(-225deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i7 {
+    transform: rotate(270deg) translate(128px) rotate(90deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i8 {
+    transform: rotate(315deg) translate(128px) rotate(-315deg)
+      rotate(calc(var(--r) * -1));
+  }
+  .title {
+    font-size: 20px;
+    margin-top: 15px;
+  }
+  .itemsCount {
+    font-size: 14px;
+    right: 7px;
+    height: 18px;
+    width: 18px;
+    background-color: #fefefe00;
+    border: none;
+  }
+  .input {
+    width: 250px;
+  }
+  .toolbar {
+    top: calc(calc(var(--toolbarSize) / 1.4) * -1);
+  }
+}
+
+@media only screen and (min-width: 751px) and (max-width: 1000px) {
+  :root {
+    --r: 0deg;
+    --toolbarSize: 300px;
+  }
+
+  .backB,
+  .nextB {
+    width: 90px;
+    height: 30px;
+    font-size: 16px;
+  }
+  .toolbarItem {
+    width: 36px;
+    height: 36px;
+    top: calc(50% - 18px);
+    left: calc(50% - 18px);
+  }
+  .toolbarItem i {
+    transition: 0.5s ease-in-out;
+    font-size: 20px;
+  }
+  .topbar {
+    height: 45px;
+  }
+  .header {
+    height: 45px;
+  }
+  .topbarItem {
+    font-size: 18px;
+    height: 35px;
+    width: 130px;
+    gap: 8px;
+  }
+  #i1 {
+    transform: translate(128px) rotate(calc(var(--r) * -1));
+  }
+  #i2 {
+    transform: rotate(45deg) translate(128px) rotate(-45deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i3 {
+    transform: rotate(90deg) translate(128px) rotate(-90deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i4 {
+    transform: rotate(135deg) translate(128px) rotate(-135deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i5 {
+    transform: translate(-128px) rotate(calc(var(--r) * -1));
+  }
+  #i6 {
+    transform: rotate(225deg) translate(128px) rotate(-225deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i7 {
+    transform: rotate(270deg) translate(128px) rotate(90deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i8 {
+    transform: rotate(315deg) translate(128px) rotate(-315deg)
+      rotate(calc(var(--r) * -1));
+  }
+  .title {
+    font-size: 20px;
+    margin-top: 15px;
+  }
+  .itemsCount {
+    font-size: 15px;
+    height: 25px;
+    width: 25px;
+  }
+  .input {
+    width: 250px;
+  }
+  .toolbar {
+    top: calc(calc(var(--toolbarSize) / 1.4) * -1);
+  }
+}
+
+@media only screen and (min-width: 1001px) and (max-width: 1350px) {
+  :root {
+    --r: 0deg;
+    --toolbarSize: 320px;
+  }
+  .backB,
+  .nextB {
+    width: 65px;
+    height: 30px;
+    font-size: 21px;
+  }
+  .toolbarItem {
+    width: 44px;
+    height: 44px;
+    top: calc(50% - 22px);
+    left: calc(50% - 22px);
+  }
+  .toolbarItem i {
+    transition: 0.5s ease-in-out;
+    font-size: 23px;
+  }
+  .topbar {
+    height: 50px;
+  }
+  .header {
+    height: 50px;
+  }
+  .topbarItem {
+    font-size: 21px;
+    height: 35px;
+    width: 150px;
+  }
+  #i1 {
+    transform: translate(133px) rotate(calc(var(--r) * -1));
+  }
+  #i2 {
+    transform: rotate(45deg) translate(133px) rotate(-45deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i3 {
+    transform: rotate(90deg) translate(133px) rotate(-90deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i4 {
+    transform: rotate(135deg) translate(133px) rotate(-135deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i5 {
+    transform: translate(-133px) rotate(calc(var(--r) * -1));
+  }
+  #i6 {
+    transform: rotate(225deg) translate(133px) rotate(-225deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i7 {
+    transform: rotate(270deg) translate(133px) rotate(90deg)
+      rotate(calc(var(--r) * -1));
+  }
+  #i8 {
+    transform: rotate(315deg) translate(133px) rotate(-315deg)
+      rotate(calc(var(--r) * -1));
+  }
+  .title {
+    font-size: 22px;
+  }
+  .itemsCount {
+    font-size: 18px;
+  }
+  .input {
+    width: 250px;
+  }
 }

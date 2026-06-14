@@ -1,0 +1,152 @@
+.manageAdsWrapper {
+  min-height: 100vh;
+  width: 90%;
+  display: flex;
+  flex-wrap: wrap;
+  background-color: bisque;
+  gap: 6px;
+  padding-bottom: 50px;
+  padding-top: 50px;
+  margin-bottom: 20px;
+  flex-direction: column;
+  align-items: center;
+}
+.adForm {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid black;
+  padding: 15px;
+  background-color: blanchedalmond;
+}
+.adForm button {
+  height: 35px;
+  font-family: yekan;
+  font-size: 22px;
+  background-color: orange;
+  color: aliceblue;
+  border: none;
+  cursor: pointer;
+  box-shadow: 3px 3px 5px rgb(182, 181, 181);
+  transition: 0.3s;
+  border-radius: 8px;
+}
+.adForm button:hover {
+  background-color: rgb(224, 146, 1);
+}
+.adForm input {
+  width: 60%;
+  height: 40px;
+  font-size: 23px;
+  font-family: yekan;
+  color: black;
+}
+.adForm input:focus {
+  outline: none;
+}
+.adForm title {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  width: 100%;
+  font-size: 21px;
+  color: gray;
+  font-family: yekan;
+}
+.adsPreviewWrapper {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 15px;
+  box-sizing: border-box;
+  gap: 8px;
+  justify-content: center;
+}
+.adsPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+  font-family: yekan;
+  font-size: 20px;
+  gap: 7px;
+  background-color: aliceblue;
+  border-radius: 8px;
+}
+.adsPreview img {
+  width: 250px;
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+}
+.lastButton {
+  width: 350px;
+  height: 50px;
+  font-family: title;
+  font-size: 28px;
+  background-color: aqua;
+  border: none;
+  margin-top: 75px;
+  cursor: pointer;
+  box-shadow: 3px 3px 5px rgb(182, 181, 181);
+  transition: 0.3s;
+  border-radius: 8px;
+}
+.lastButton:hover{
+
+  background-color: rgb(2, 216, 216);
+
+}
+
+@media only screen and (max-width: 500px) {
+  .manageAdsWrapper{
+    width: 98%;
+  }
+  .adForm{
+    width: 90%;
+    font-size: 18px;
+  }
+  .adForm title{
+
+    font-size: 18px;
+  }
+  .adForm input{
+    width: 90%;
+     font-size: 18px;
+  }
+  .lastButton{
+    font-size: 22px;
+  }
+
+}
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+  .manageAdsWrapper{
+    width: 98%;
+  }
+  .adForm{
+    width: 90%;
+    font-size: 20px;
+  }
+  .adForm title{
+
+    font-size: 20px;
+  }
+  .adForm input{
+    width: 90%;
+     font-size: 20px;
+  }
+  .lastButton{
+    font-size: 24px;
+  }
+
+}
+
+@media only screen and (min-width: 751px) and (max-width: 1000px) {
+
+}
+
+@media only screen and (min-width: 1001px) and (max-width: 1350px) {
+}
+

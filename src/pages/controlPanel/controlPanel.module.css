@@ -1,0 +1,88 @@
+.controlPanelWrapper {
+  background: url("../../assest/images/cp.jpg");
+  padding-top: 100px;
+  box-sizing: border-box;
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.options {
+  align-self: start;
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  font-family: title;
+  font-size: 20px;
+  background-color: rgb(67, 68, 69);
+  width: 200px;
+  margin-bottom: 50px;
+  position: fixed;
+  left: 0;
+  top: calc(22vh);
+  padding: 15px;
+  gap: 5px;
+  border-radius: 0 15px 15px 0;
+  transform: translateX(-190px);
+  opacity: 0.3;
+  transition: 0.5s;
+  z-index: 11000;
+}
+.options:hover {
+  transform: translateX(0);
+  opacity: 1;
+}
+.options p {
+  padding: 8px;
+  border-bottom: 1px solid gray;
+  cursor: pointer;
+  background-color: wheat;
+  border-radius: 5px;
+}
+.options p:hover {
+  background-color: #a4a8ac;
+}
+
+.controlPanelDisplay {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media only screen and (max-width: 500px) {
+  .options {
+    position: static;
+    transform: none;
+    width: 90%;
+    opacity: 1;
+    margin-top: 100px;
+    z-index: 0;
+    border-radius: 15px;
+  }
+}
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+  .options {
+    position: static;
+    transform: none;
+    width: 60%;
+    opacity: 1;
+    margin-top: 50px;
+    z-index: 0;
+    border-radius: 15px;
+  }
+
+}
+@media only screen and (min-width: 751px) and (max-width: 1001px) {
+  .options {
+    position: static;
+    transform: none;
+    width: 40%;
+    opacity: 1;
+    margin-top: 50px;
+    z-index: 0;
+    border-radius: 15px;
+  }
+
+}

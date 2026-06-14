@@ -1,22 +1,57 @@
-import { configureStore } from "@reduxjs/toolkit";
-import storageSession from "redux-persist/es/storage/session";
-import userReducer from "./features/userSlice";
-import { combineReducers } from "@reduxjs/toolkit";
-import { persistReducer } from "redux-persist";
-import thunk from "redux-thunk";
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import storage from "redux-persist/lib/storage";
+import {
+  persistStore,
+  persistReducer,
+  FLUSH,
+  REHYDRATE,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+} from "redux-persist";
+
+import shoppingReducer from "./features/shoppingSlice";
+import userProfileReducer from "./features/userProfileSlice";
+import allItemsReducer from "./features/allItemsSlice";
+import allOrdersReducer from "./features/allOrdersSlice";
+import adsReducer from "./features/adsSlice";
+import commentsReducer from "./features/commentsSlice";
+import adminLoginReducer from "./features/adminSlice"
+import { apiSlice } from "./features/apiSlice";
 
 const reducers = combineReducers({
-  userState: userReducer,
+  shoppingList: shoppingReducer,
+  allItems: allItemsReducer,
+  userProfile: userProfileReducer,
+  allOrders: allOrdersReducer,
+  ads: adsReducer,
+  comments: commentsReducer,
+  adminLogin : adminLoginReducer ,
+  [apiSlice.reducerPath]: apiSlice.reducer,
 });
+
 const persistConfig = {
   key: "root",
-  storage: storageSession,
-  whitelist: ["userState"],
+  storage: storage,
+  whitelist: ["allItems", "shoppingList", "userProfile"],
+  blacklist: ["allOrders", "adminLogin" , "comments", apiSlice.reducerPath],
+  timeout: 200,
 };
+
 const persistedReducer = persistReducer(persistConfig, reducers);
 
-export default configureStore({
+export const store = configureStore({
   reducer: persistedReducer,
   devTools: process.env.NODE_ENV !== "production",
-  middleware: [thunk],
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      immutableCheck: { warnAfter: 128 },
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+        warnAfter: 128,
+      },
+    }).concat(apiSlice.middleware),
 });
+
+export const persistor = persistStore(store);

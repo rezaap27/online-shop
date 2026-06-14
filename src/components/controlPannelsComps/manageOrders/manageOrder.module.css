@@ -1,0 +1,411 @@
+.manageOrderWrapper {
+  min-height: 100vh;
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: bisque;
+  gap: 6px;
+  padding-bottom: 50px;
+  padding-top: 50px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.order {
+  width: 80%;
+  height: fit-content;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px;
+  box-shadow: 1px 1px 10px rgb(145, 145, 145);
+  background-color: rgb(250, 248, 229);
+  gap: 10px;
+}
+
+.sepLine {
+  width: 100%;
+  height: 1px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  background-color: black;
+}
+.orderWrapper {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: start;
+  justify-content: space-between;
+}
+.orderDetails {
+  width: 65%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background-color: wheat;
+  box-sizing: border-box;
+  padding: 8px;
+  padding-bottom: 4px;
+  border-radius: 10px;
+  font-family: vazirmatn;
+  font-size: 18px;
+  color: rgb(61, 60, 60);
+}
+.orderItems {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 15px;
+  gap: 12px;
+}
+.orderActions {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  min-height: 180px;
+}
+.orderActions button {
+  width: 80%;
+  height: 40px;
+  border: none;
+  border-radius: 5px;
+  font-family: title;
+  font-size: 21px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#acceptOrder {
+  color: green;
+  background-color: rgba(0, 128, 0, 0.261);
+}
+#acceptOrder:hover {
+  color: rgb(255, 255, 255);
+  background-color: green;
+}
+#rejectOrder {
+  color: red;
+  background-color: rgba(255, 0, 0, 0.226);
+}
+#rejectOrder:hover {
+  color: rgb(255, 255, 255);
+  background-color: red;
+}
+#updateOrder {
+  background-color: rgba(255, 166, 0, 0.155);
+  color: orangered;
+}
+#updateOrder:hover {
+  background-color: orange;
+  color: rgb(255, 255, 255);
+}
+#postTrakingCode {
+  width: 80%;
+  box-sizing: border-box;
+  height: 40px;
+  border-radius: 5px;
+  border: 1px solid gray;
+  padding: 7px;
+  text-align: center;
+  font-family: yekan;
+  font-size: 18px;
+}
+.orderData {
+  width: 95%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 23px;
+  font-family: yekan;
+  border-radius: 10px;
+  padding: 5px 15px;
+  background-color: white;
+  border-bottom: 1px solid gray;
+}
+.orderData p:nth-child(1) {
+  color: rgb(145, 149, 149);
+}
+.moreDetails {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  padding: 5px;
+  font-family: yekan;
+  background-color: rgb(14, 124, 124);
+  color: rgb(255, 255, 255);
+  transition: 0.3s;
+  margin-top: 15px;
+  border-radius: 3px 3px 10px 10px;
+}
+.moreDetails:hover {
+  color: black;
+  cursor: pointer;
+}
+.filterOrders {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 35px;
+}
+.filterOrders div {
+  font-family: title;
+  font-size: 25px !important;
+  padding: 8px;
+  border: 4px solid rgb(255, 255, 255);
+  border-radius: 20px;
+  width: 16%;
+  text-align: center;
+  background-color: gray;
+  color: aliceblue;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+}
+.filterOrders div:hover {
+  border: 4px solid greenyellow;
+}
+.filterOrders div p {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  background-color: rgb(1, 94, 93);
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  color: rgb(0, 255, 13);
+  border: 3px solid rgb(255, 255, 255);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: yekan;
+}
+.searchBox {
+  width: 50%;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  height: 40px;
+  font-family: yekan;
+  font-size: 22px;
+  padding: 5px;
+  border-radius: 7px;
+  border: none;
+}
+.searchBox:focus {
+  outline: none;
+}
+.fetchErr {
+  margin-top: 20px;
+  font-size: 24px;
+  color: rgb(255, 255, 208);
+  font-family: "Montserrat Alternates", sans-serif;
+  font-weight: 200;
+  background-color: rgba(0, 0, 0, 0.556);
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid wheat;
+  font-family: yekan;
+}
+@media only screen and (max-width: 500px) {
+  .filterOrders div {
+    font-size: 18px !important;
+    width: 40%;
+    border: 3px solid;
+  }
+  .filterOrders div:hover {
+    border: 3px solid greenyellow;
+  }
+  .filterOrders {
+    flex-wrap: wrap;
+    row-gap: 15px;
+  }
+  .orderData p:nth-child(1) {
+    border-bottom: 1px solid gray;
+    padding: 10px 15px;
+    border-radius: 10px;
+  }
+  .searchBox {
+    width: 80%;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    height: 40px;
+    font-size: 18px;
+  }
+  .manageOrderWrapper {
+    width: 95%;
+  }
+  .order {
+    width: 80%;
+    gap: 10px;
+  }
+  .orderData {
+    flex-direction: column;
+    gap: 25px;
+    height: fit-content;
+    font-size: 20px;
+    padding: 15px 0;
+  }
+  .moreDetails {
+    font-size: 21px;
+    margin-top: 10px;
+  }
+    .moreDetails {
+    font-size: 21px;
+    margin-top: 15px;
+  }
+  .orderWrapper {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+  .orderDetails {
+    width: 95%;
+  }
+  .orderActions {
+    width: 100%;
+  }
+  .orderActions button {
+    font-size: 17px;
+  }
+  #postTrakingCode{
+    font-size: 16px;
+  }
+  .orderItems {
+    font-size: 17px;
+    gap: 15px;
+    line-height: 30px;
+  }
+}
+@media only screen and (min-width: 501px) and (max-width: 750px) {
+  .filterOrders div {
+    font-size: 22px !important;
+    width: 40%;
+    border: 3px solid;
+  }
+  .filterOrders div:hover {
+    border: 3px solid greenyellow;
+  }
+  .filterOrders {
+    flex-wrap: wrap;
+    row-gap: 15px;
+  }
+  .searchBox {
+    width: 80%;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    height: 45px;
+    font-size: 20px;
+  }
+  .manageOrderWrapper {
+    width: 90%;
+  }
+  .order {
+    width: 90%;
+  }
+  .orderData {
+    height: 45px;
+    font-size: 20px;
+  }
+  .moreDetails {
+    font-size: 21px;
+    margin-top: 15px;
+  }
+  .orderWrapper {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+  .orderDetails {
+    width: 95%;
+  }
+  .orderActions {
+    width: 100%;
+  }
+  .orderItems {
+    font-size: 17px;
+    gap: 15px;
+    line-height: 30px;
+  }
+}
+
+@media only screen and (min-width: 751px) and (max-width: 1000px) {
+  .filterOrders div {
+    font-size: 24px !important;
+    width: 27%;
+    border: 3px solid;
+  }
+  .filterOrders div:hover {
+    border: 3px solid greenyellow;
+  }
+  .filterOrders {
+    flex-wrap: wrap;
+    row-gap: 15px;
+  }
+  .searchBox {
+    width: 80%;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    height: 45px;
+    font-size: 22px;
+  }
+  .manageOrderWrapper {
+    width: 85%;
+  }
+  .order {
+    width: 85%;
+  }
+  .orderData {
+    height: 45px;
+    font-size: 21px;
+  }
+  .moreDetails {
+    font-size: 21px;
+    margin-top: 15px;
+  }
+  .orderWrapper {
+    gap: 15px;
+    align-items: center;
+    flex-direction: column;
+  }
+  .orderDetails {
+    width: 90%;
+  }
+  .orderActions {
+    width: 80%;
+  }
+  .orderItems {
+    gap: 15px;
+    line-height: 30px;
+  }
+}
+
+@media only screen and (min-width: 1001px) and (max-width: 1350px) {
+  .filterOrders div {
+    font-size: 25px !important;
+    width: 16%;
+    border: 3px solid;
+  }
+  .filterOrders div:hover {
+    border: 3px solid greenyellow;
+  }
+  .order {
+    width: 85%;
+  }
+  .orderData {
+    height: 45px;
+    font-size: 21px;
+  }
+  .moreDetails {
+    font-size: 23px;
+    margin-top: 15px;
+  }
+}
